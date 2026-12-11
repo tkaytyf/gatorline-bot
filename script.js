@@ -122,4 +122,99 @@
     }
   });
 
+
+  /* Hero v2 interactive preview & live status */
+  var previewRoot = document.querySelector("[data-hero-preview]");
+  if (previewRoot) {
+    var samples = {
+      ban: {
+        cmd: ",ban @raider 7d spam links",
+        title: "Member Banned",
+        desc: "Removed from server and logged to #mod-logs.",
+        fields: [
+          ["Target", "@raider"],
+          ["Duration", "7 days"],
+          ["Reason", "Spam links"]
+        ]
+      },
+      welcome: {
+        cmd: ",welcome set #arrivals",
+        title: "Welcome Card Active",
+        desc: "New members receive a custom card in #arrivals with auto-role.",
+        fields: [
+          ["Channel", "#arrivals"],
+          ["Auto-Role", "@Member"],
+          ["Status", "Enabled"]
+        ]
+      },
+      roles: {
+        cmd: ",roles panel #self-roles",
+        title: "Button Role Panel Posted",
+        desc: "Interactive role picker published with instant toggle permissions.",
+        fields: [
+          ["Channel", "#self-roles"],
+          ["Buttons", "4 roles"],
+          ["Mode", "Multi-select"]
+        ]
+      },
+      logs: {
+        cmd: ",logs enable #audit-log",
+        title: "Server Logging Enabled",
+        desc: "Tracking joins, leaves, bans, edits, and channel updates.",
+        fields: [
+          ["Channel", "#audit-log"],
+          ["Events", "Mod + Voice"],
+          ["Status", "Recording"]
+        ]
+      }
+    };
+    var cmdEl = previewRoot.querySelector("[data-preview-cmd]");
+    var titleEl = previewRoot.querySelector("[data-preview-title]");
+    var descEl = previewRoot.querySelector("[data-preview-desc]");
+    var fieldsEl = previewRoot.querySelector("[data-preview-fields]");
+    var tabs = previewRoot.querySelectorAll("[data-preview-tab]");
+
+    tabs.forEach(function (tab) {
+      tab.addEventListener("click", function () {
+        var key = tab.getAttribute("data-preview-tab");
+        var data = samples[key];
+        if (!data) return;
+        tabs.forEach(function (t) {
+          var active = t === tab;
+          t.classList.toggle("is-active", active);
+          t.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        if (cmdEl) cmdEl.textContent = data.cmd;
+        if (titleEl) titleEl.textContent = data.title;
+        if (descEl) descEl.textContent = data.desc;
+        if (fieldsEl) {
+          fieldsEl.innerHTML = data.fields.map(function (f) {
+            return '<div class="ht-field"><span class="ht-field-k">' + f[0] + '</span><span class="ht-field-v">' + f[1] + '</span></div>';
+          }).join("");
+        }
+      });
+    });
+  }
+
+  var heroStatus = document.querySelector("[data-hero-status]");
+  var heroDot = document.querySelector("[data-hero-dot]");
+  var heroPing = document.querySelector("[data-hero-ping]");
+  if (heroStatus || heroPing) {
+    fetch("status/status.json", { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d) return;
+        if (d.online) {
+          if (heroDot) heroDot.classList.add("is-online");
+          var pingTxt = typeof d.latency_ms === "number" ? "Online · " + d.latency_ms + "ms" : "Online";
+          if (heroStatus) heroStatus.textContent = pingTxt;
+          if (heroPing) heroPing.textContent = typeof d.latency_ms === "number" ? d.latency_ms + "ms" : "Online";
+        } else {
+          if (heroStatus) heroStatus.textContent = "Offline";
+          if (heroPing) heroPing.textContent = "Offline";
+        }
+      })
+      .catch(function () {});
+  }
+
 })();

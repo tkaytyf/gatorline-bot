@@ -57,40 +57,101 @@
     </header>
 
     <main id="main">
-      <section class="hero" aria-labelledby="hero-title">
+      <section class="hero hero-v2" aria-labelledby="hero-title">
         <div class="hero-backdrop" aria-hidden="true"></div>
-        <div class="hero-glow hero-glow-a" aria-hidden="true"></div>
-        <div class="hero-glow hero-glow-b" aria-hidden="true"></div>
+        <div class="hero-grid-bg" aria-hidden="true"></div>
+        <div class="hero-beam" aria-hidden="true"></div>
         <div class="container hero-grid">
           <div class="hero-copy">
-            <p class="hero-kicker">Gatorline · Discord bot</p>
-            <h1 class="hero-title" id="hero-title">Gatorline is an <span class="sheen">all-in-one</span><br>bot for Discord</h1>
-            <p class="hero-lead">Moderation, welcome messages, button roles, logging, and voice channels — called with a comma prefix. Built to be used, not to pad a page with fake numbers.</p>
+            <a class="hero-status-pill" href="status.html">
+              <span class="status-dot" data-hero-dot aria-hidden="true"></span>
+              <span class="pill-brand">GATORLINE</span>
+              <span class="pill-sep" aria-hidden="true">·</span>
+              <span class="pill-live" data-hero-status>Live status</span>
+            </a>
+            <h1 class="hero-title" id="hero-title">Command your<br><span class="hero-accent">Discord server</span></h1>
+            <p class="hero-lead">Moderation, welcomes, button roles, logging, tickets, and voice — 1,011 commands across 49 modules, built around a fast comma prefix.</p>
             <div class="hero-actions">
-              <a class="btn btn-discord" href="https://discord.com/oauth2/authorize?client_id=1573348245726298224&amp;scope=bot+applications.commands&amp;permissions=9914278866167" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.27 5.33C17.94 4.71 16.5 4.26 15 4a.11.11 0 0 0-.12.06c-.17.3-.37.7-.5 1.01a14.7 14.7 0 0 0-4.76 0c-.14-.32-.34-.71-.51-1.01A.12.12 0 0 0 9 4c-1.5.26-2.94.71-4.27 1.33A.1.1 0 0 0 4.64 5.4C1.87 9.54 1.1 13.56 1.48 17.53a.12.12 0 0 0 .05.08c1.8 1.32 3.54 2.12 5.25 2.65a.12.12 0 0 0 .13-.04c.4-.55.76-1.13 1.07-1.74a.11.11 0 0 0-.06-.16 10.1 10.1 0 0 1-1.45-.7.11.11 0 0 1-.01-.18c.1-.07.19-.15.28-.23a.11.11 0 0 1 .11-.02c3.05 1.39 6.36 1.39 9.37 0a.11.11 0 0 1 .12.02c.09.08.18.16.28.23a.11.11 0 0 1 0 .18 9.5 9.5 0 0 1-1.45.7.11.11 0 0 0-.06.16c.32.61.68 1.19 1.07 1.74a.12.12 0 0 0 .13.04c1.72-.53 3.46-1.33 5.26-2.65a.12.12 0 0 0 .05-.08c.44-4.58-.74-8.57-3.13-12.13a.1.1 0 0 0-.05-.07ZM8.52 14.85c-.92 0-1.67-.85-1.67-1.89s.74-1.89 1.67-1.89 1.69.85 1.67 1.89-.74 1.89-1.67 1.89Zm6.97 0c-.92 0-1.67-.85-1.67-1.89s.74-1.89 1.67-1.89 1.69.85 1.67 1.89-.75 1.89-1.67 1.89Z"/></svg>Add Gatorline</a>
-              <a class="btn btn-secondary" href="commands.html">Commands</a>
+              <a class="btn btn-discord btn-hero-primary" href="https://discord.com/oauth2/authorize?client_id=1573348245726298224&amp;scope=bot+applications.commands&amp;permissions=9914278866167" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.27 5.33C17.94 4.71 16.5 4.26 15 4a.11.11 0 0 0-.12.06c-.17.3-.37.7-.5 1.01a14.7 14.7 0 0 0-4.76 0c-.14-.32-.34-.71-.51-1.01A.12.12 0 0 0 9 4c-1.5.26-2.94.71-4.27 1.33A.1.1 0 0 0 4.64 5.4C1.87 9.54 1.1 13.56 1.48 17.53a.12.12 0 0 0 .05.08c1.8 1.32 3.54 2.12 5.25 2.65a.12.12 0 0 0 .13-.04c.4-.55.76-1.13 1.07-1.74a.11.11 0 0 0-.06-.16 10.1 10.1 0 0 1-1.45-.7.11.11 0 0 1-.01-.18c.1-.07.19-.15.28-.23a.11.11 0 0 1 .11-.02c3.05 1.39 6.36 1.39 9.37 0a.11.11 0 0 1 .12.02c.09.08.18.16.28.23a.11.11 0 0 1 0 .18 9.5 9.5 0 0 1-1.45.7.11.11 0 0 0-.06.16c.32.61.68 1.19 1.07 1.74a.12.12 0 0 0 .13.04c1.72-.53 3.46-1.33 5.26-2.65a.12.12 0 0 0 .05-.08c.44-4.58-.74-8.57-3.13-12.13a.1.1 0 0 0-.05-.07ZM8.52 14.85c-.92 0-1.67-.85-1.67-1.89s.74-1.89 1.67-1.89 1.69.85 1.67 1.89-.74 1.89-1.67 1.89Zm6.97 0c-.92 0-1.67-.85-1.67-1.89s.74-1.89 1.67-1.89 1.69.85 1.67 1.89-.75 1.89-1.67 1.89Z"/></svg>Add Gatorline</a>
+              <a class="btn btn-secondary btn-hero-secondary" href="commands.html">Commands</a>
             </div>
-            <p class="hero-note">The prefix is a comma, as in <code class="cmd">,ban</code>. <a href="status.html">Check live status</a> — figures there come from the bot itself.</p>
+            <div class="hero-specs" aria-label="Bot highlights">
+              <div class="hero-spec">
+                <span class="spec-val">1,011</span>
+                <span class="spec-lbl">Commands</span>
+              </div>
+              <div class="hero-spec">
+                <span class="spec-val">49</span>
+                <span class="spec-lbl">Modules</span>
+              </div>
+              <div class="hero-spec">
+                <span class="spec-val">,</span>
+                <span class="spec-lbl">Prefix</span>
+              </div>
+            </div>
           </div>
 
           <div class="hero-visual">
-            <div class="illust illust-hero" aria-label="Gatorline logo with connected features">
-              <div class="illust-bg" aria-hidden="true"></div>
-              <div class="hero-core-glow" aria-hidden="true"></div>
-              <svg class="illust-lines" viewBox="0 0 400 400" fill="none" aria-hidden="true">
-                <path d="M200 200 V78" />
-                <path d="M200 200 L78 176" />
-                <path d="M200 200 L330 146" />
-                <path d="M200 200 L214 324" />
-              </svg>
-              <div class="glow-tile glow-tile-logo">
-                <span class="crop-marks" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-                <span class="brand-mark" role="img" aria-label="Gatorline logo"><img class="logo-static" src="assets/logo.png" alt="" width="40" height="40"></span>
+            <div class="hero-terminal" data-hero-preview>
+              <div class="ht-bar">
+                <div class="ht-channel">
+                  <span class="ht-hash" aria-hidden="true">#</span>
+                  <span>gatorline-hub</span>
+                </div>
+                <div class="ht-meta">
+                  <span class="ht-ping" data-hero-ping>Ready</span>
+                </div>
               </div>
-              <div class="hero-chip hc-ban"><span class="glass-chip"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="m4.2 11.8 7.6-7.6"/></svg><span>,ban</span></span></div>
-              <div class="hero-chip hc-welcome"><span class="glass-chip"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 13V6.5L8 3.5 12.5 6.5V13"/><path d="M6.5 13v-3.5h3V13"/></svg><span>welcome</span></span></div>
-              <div class="hero-chip hc-roles"><span class="glass-chip"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3.5" width="5" height="3.2" rx="1"/><rect x="8.5" y="3.5" width="5" height="3.2" rx="1"/><rect x="4.5" y="9.3" width="7" height="3.2" rx="1"/></svg><span>button roles</span></span></div>
-              <div class="hero-chip hc-logs"><span class="glass-chip"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h8M4 8h8M4 12h5"/></svg><span>logs</span></span></div>
+
+              <div class="ht-tabs" role="tablist" aria-label="Example commands">
+                <button class="ht-tab is-active" type="button" role="tab" aria-selected="true" data-preview-tab="ban">,ban</button>
+                <button class="ht-tab" type="button" role="tab" aria-selected="false" data-preview-tab="welcome">,welcome</button>
+                <button class="ht-tab" type="button" role="tab" aria-selected="false" data-preview-tab="roles">,roles</button>
+                <button class="ht-tab" type="button" role="tab" aria-selected="false" data-preview-tab="logs">,logs</button>
+              </div>
+
+              <div class="ht-body">
+                <div class="ht-msg ht-msg-user">
+                  <span class="ht-avatar ht-avatar-user" aria-hidden="true">TK</span>
+                  <div class="ht-msg-content">
+                    <div class="ht-msg-head">
+                      <span class="ht-author">tkay</span>
+                      <span class="ht-time">Today</span>
+                    </div>
+                    <p class="ht-cmd-line"><code data-preview-cmd>,ban @raider 7d spam links</code></p>
+                  </div>
+                </div>
+
+                <div class="ht-msg ht-msg-bot">
+                  <span class="ht-avatar ht-avatar-bot"><img src="assets/logo.png" alt="Gatorline" width="32" height="32"></span>
+                  <div class="ht-msg-content">
+                    <div class="ht-msg-head">
+                      <span class="ht-author ht-author-bot">Gatorline</span>
+                      <span class="ht-app-tag">APP</span>
+                      <span class="ht-time">Today</span>
+                    </div>
+                    <div class="ht-embed" data-preview-embed>
+                      <div class="ht-embed-title" data-preview-title>Member Banned</div>
+                      <p class="ht-embed-desc" data-preview-desc>Removed from server and logged to #mod-logs.</p>
+                      <div class="ht-embed-fields" data-preview-fields>
+                        <div class="ht-field">
+                          <span class="ht-field-k">Target</span>
+                          <span class="ht-field-v">@raider</span>
+                        </div>
+                        <div class="ht-field">
+                          <span class="ht-field-k">Duration</span>
+                          <span class="ht-field-v">7 days</span>
+                        </div>
+                        <div class="ht-field">
+                          <span class="ht-field-k">Reason</span>
+                          <span class="ht-field-v">Spam links</span>
+                        </div>
+                      </div>
+                      <div class="ht-embed-foot">Gatorline · gatorlinehq.com</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
