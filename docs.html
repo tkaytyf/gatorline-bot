@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("gatorline-theme");
+        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+        else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) document.documentElement.setAttribute("data-theme", "light");
+      } catch (e) {}
+    })();
+  </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Docs — Gatorline</title>
+  <meta name="description" content="Setup guides for Gatorline’s real commands: moderation, automod, cases, roles, sticky messages, reaction roles, security, tickets, embeds, and voice.">
+  <meta name="theme-color" content="#0c0c0d">
+  <link rel="canonical" href="https://tkaytyf.github.io/gatorline-bot/docs.html">
+  <meta property="og:site_name" content="Gatorline">
+  <meta property="og:title" content="Docs — Gatorline">
+  <meta property="og:description" content="Setup guides for Gatorline’s real commands: moderation, automod, cases, roles, sticky messages, reaction roles, security, tickets, embeds, and voice.">
+  <meta property="og:image" content="https://tkaytyf.github.io/gatorline-bot/assets/og-image.png">
+  <meta property="og:url" content="https://tkaytyf.github.io/gatorline-bot/docs.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Docs — Gatorline">
+  <meta name="twitter:description" content="Setup guides for Gatorline’s real commands: moderation, automod, cases, roles, sticky messages, reaction roles, security, tickets, embeds, and voice.">
+  <meta name="twitter:image" content="https://tkaytyf.github.io/gatorline-bot/assets/og-image.png">
+  <link rel="icon" href="assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="assets/icon-512.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="site">
+    <header class="site-header">
+      <div class="nav-inner">
+        <a class="brand" href="index.html">
+          <span class="brand-mark" role="img" aria-label="Gatorline logo"><img class="logo-static" src="assets/logo.png" alt="" width="40" height="40"></span>
+          <span class="brand-name">Gatorline<i class="wm-dot">.</i></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">
+          <span class="menu-bars" aria-hidden="true"></span>
+        </button>
+        <nav id="site-menu" class="site-nav" aria-label="Primary">
+          <ul class="nav-links">
+            <li><a href="index.html#features">Features</a></li><li><a href="commands.html">Commands</a></li><li><a href="status.html">Status</a></li><li><a href="docs.html" aria-current="page">Docs</a></li><li><a href="embed.html">Embed</a></li><li><a href="changelog.html">Changelog</a></li><li><a href="dashboard.html">Dashboard</a></li><li><a href="https://discord.gg/j6WTTyKDeM" target="_blank" rel="noopener">Support</a></li><li><a class="nav-ext" href="https://gatorlinehq.com" target="_blank" rel="noopener">GTA 6 site<span aria-hidden="true"> ↗</span></a></li>
+          </ul>
+          <a class="btn btn-discord" href="https://discord.com/oauth2/authorize?client_id=1573348245726298224&amp;scope=bot+applications.commands&amp;permissions=9914278866167" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.27 5.33C17.94 4.71 16.5 4.26 15 4a.11.11 0 0 0-.12.06c-.17.3-.37.7-.5 1.01a14.7 14.7 0 0 0-4.76 0c-.14-.32-.34-.71-.51-1.01A.12.12 0 0 0 9 4c-1.5.26-2.94.71-4.27 1.33A.1.1 0 0 0 4.64 5.4C1.87 9.54 1.1 13.56 1.48 17.53a.12.12 0 0 0 .05.08c1.8 1.32 3.54 2.12 5.25 2.65a.12.12 0 0 0 .13-.04c.4-.55.76-1.13 1.07-1.74a.11.11 0 0 0-.06-.16 10.1 10.1 0 0 1-1.45-.7.11.11 0 0 1-.01-.18c.1-.07.19-.15.28-.23a.11.11 0 0 1 .11-.02c3.05 1.39 6.36 1.39 9.37 0a.11.11 0 0 1 .12.02c.09.08.18.16.28.23a.11.11 0 0 1 0 .18 9.5 9.5 0 0 1-1.45.7.11.11 0 0 0-.06.16c.32.61.68 1.19 1.07 1.74a.12.12 0 0 0 .13.04c1.72-.53 3.46-1.33 5.26-2.65a.12.12 0 0 0 .05-.08c.44-4.58-.74-8.57-3.13-12.13a.1.1 0 0 0-.05-.07ZM8.52 14.85c-.92 0-1.67-.85-1.67-1.89s.74-1.89 1.67-1.89 1.69.85 1.67 1.89-.74 1.89-1.67 1.89Zm6.97 0c-.92 0-1.67-.85-1.67-1.89s.74-1.89 1.67-1.89 1.69.85 1.67 1.89-.75 1.89-1.67 1.89Z"/></svg>Add Gatorline</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="page-main">
+      <div class="container">
+        <div class="page-head">
+          <div>
+            <h1 class="section-title">Docs</h1>
+            <p class="section-lead">Setup guides for the commands Gatorline actually has. The default prefix is a comma, as in <code class="cmd">,ban</code>. Change it with <code class="cmd">,prefix</code>. Mentioning the bot always works. Gatorline’s replies now use Discord’s newer message layout, with no colored side bar. For help, join the <a href="https://discord.gg/j6WTTyKDeM" target="_blank" rel="noopener">Gatorline support server</a>.</p>
+          </div>
+        </div>
+        <div class="docs-layout">
+          <aside class="docs-sidebar">
+            <form class="search" role="search" action="#" method="get" onsubmit="return false">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="7" cy="7" r="4.2"/><path d="M10.2 10.2 14 14"/></svg>
+              <label class="sr-only" for="docs-search">Search the docs</label>
+              <input id="docs-search" type="search" placeholder="Search the docs" autocomplete="off" spellcheck="false">
+            </form>
+            <nav class="docs-side-nav" aria-label="Guides">
+              <a href="#moderation"><img class="feature-icon-sm" src="assets/icon-moderation.png" alt=""> Moderation</a>
+              <a href="#jail"><img class="feature-icon-sm" src="assets/icon-moderation.png" alt=""> Jail</a>
+              <a href="#cases"><img class="feature-icon-sm" src="assets/icon-moderation.png" alt=""> Cases</a>
+              <a href="#automod">Automod</a>
+              <a href="#security"><img class="feature-icon-sm" src="assets/icon-antinuke.png" alt=""> Security</a>
+              <a href="#welcome"><img class="feature-icon-sm" src="assets/icon-welcome.png" alt=""> Welcome &amp; Goodbye</a>
+              <a href="#logging"><img class="feature-icon-sm" src="assets/icon-logging.png" alt=""> Logging</a>
+              <a href="#prefix">Prefix</a>
+              <a href="#embeds">Embeds</a>
+              <a href="#sticky">Sticky messages</a>
+              <a href="#tickets"><img class="feature-icon-sm" src="assets/icon-tickets.png" alt=""> Tickets</a>
+              <a href="#roles"><img class="feature-icon-sm" src="assets/icon-roles.png" alt=""> Roles</a>
+              <a href="#reactionroles"><img class="feature-icon-sm" src="assets/icon-roles.png" alt=""> Reaction roles</a>
+              <a href="#voicemaster">VoiceMaster</a>
+              <a href="#giveaways">Giveaways</a>
+              <a href="#starboard">Starboard</a>
+              <a href="#autoresponder">Autoresponder</a>
+              <a href="#levels">Levels</a>
+              <a href="#economy">Economy</a>
+              <a href="#roblox">Roblox</a>
+              <a href="#backups">Backups</a>
+              <a href="#fun">Fun</a>
+              <a href="#lookup">Lookup</a>
+              <a href="#emoji">Emoji</a>
+              <a href="#alerts">Alerts</a>
+              <a href="#feeds">Feeds</a>
+              <a href="#modmail">Modmail</a>
+              <a href="#suggestions">Suggestions</a>
+              <a href="#invites">Invites</a>
+              <a href="#tags">Tags</a>
+              <a href="#birthdays">Birthdays</a>
+              <a href="#bump">Bump</a>
+              <a href="#confessions">Confessions</a>
+              <a href="#counters">Counters</a>
+              <a href="#counting">Counting</a>
+              <a href="#polls">Polls</a>
+              <a href="#temproles">Temp roles</a>
+              <a href="#reactions">Reactions</a>
+              <a href="#topgg">Top.gg</a>
+              <a href="#info">Info</a>
+              <a href="#utility">Utility</a>
+              <a href="#boosts">Boosts</a>
+              <a href="#automation">Automation</a>
+              <a href="#channels">Channels</a>
+              <a href="#webhooks">Webhooks</a>
+              <a href="#games">Games</a>
+              <a href="#applications">Applications</a>
+              <a href="#social">Social</a>
+              <a href="#messaging">Messaging</a>
+              <a href="#text">Text</a>
+              <a href="#tools">Tools</a>
+            </nav>
+          </aside>
+          <div class="docs-content">
+            <p class="docs-empty" hidden>No guides match that search.</p>
+
+            <article class="docs-guide" id="moderation" data-search="moderation kick ban unban baninfo banlist hardban massban tempban timeout untimeout timeouts warn warnings clearwarns delwarn purge lock unlock lockdown hide unhide slowmode topic nuke mute muterole rolemute imute iunmute rmute strip restore softban vcdeafen vckick vcmove vcmute slash /ban /kick /timeout /purge /warn">
+              <header class="docs-guide-head">
+              <div class="docs-module-art">
+                <picture>
+                  <source srcset="assets/modules/moderation.webp" type="image/webp">
+                  <img src="assets/modules/moderation.jpg" alt="" width="1200" height="675" loading="lazy" decoding="async">
+                </picture>
+              </div>
+                <h2><img class="feature-icon-sm" src="assets/icon-moderation.png" alt=""> Moderation</h2>
+              </header>
+              <p>Each command checks a permission. Slash versions — <code class="cmd">/ban</code>, <code class="cmd">/kick</code>, <code class="cmd">/timeout</code>, <code class="cmd">/purge</code>, and <code class="cmd">/warn</code> — exist alongside the prefix commands. On slash timeout, a duration of 0 removes a timeout.</p>
+              <figure class="docs-shot">
+                <img src="assets/mockups/ban.png" alt="Example of ,ban @spammer raiding and Gatorline confirming the ban" width="1200" height="330" loading="lazy" decoding="async">
+              </figure>
+              <figure class="docs-shot">
+                <img src="assets/mockups/help-card.png" alt="Example of ,help ban showing permission, syntax, and an example" width="1200" height="700" loading="lazy" decoding="async">
+              </figure>
+
+              <h3>Bans, kicks, and timeouts</h3>
+              <ul>
+                <li><code class="cmd">,kick &lt;member&gt; [reason]</code> — Kick Members.</li>
+                <li><code class="cmd">,ban &lt;user&gt; [reason]</code> / <code class="cmd">,unban &lt;user id&gt; [reason]</code> — Ban Members. <code class="cmd">,baninfo</code> shows why a user is banned and by whom; <code class="cmd">,banlist</code> lists every banned user.</li>
+                <li><code class="cmd">,tempban &lt;user&gt; &lt;duration&gt; [reason]</code> — Ban Members. <code class="cmd">,tempban list</code> shows running tempbans; <code class="cmd">,tempban cancel &lt;user&gt;</code> ends one early and unbans.</li>
+                <li><code class="cmd">,hardban &lt;user&gt; [reason]</code> — Administrator. Bans someone and re-bans them if anyone unbans them. <code class="cmd">,hardban list</code> lists them; <code class="cmd">,hardban remove</code> lifts a hardban and unbans (Administrator).</li>
+                <li><code class="cmd">,massban &lt;ids or mentions...&gt;</code> — Administrator. Bans up to 200 users by ID at once (asks to confirm).</li>
+                <li><code class="cmd">,softban &lt;member&gt; [reason]</code> — Ban Members. Bans and unbans to wipe 7 days of messages.</li>
+                <li><code class="cmd">,timeout &lt;member&gt; &lt;duration&gt; [reason]</code> / <code class="cmd">,untimeout &lt;member&gt;</code> — Moderate Members. Aliases: <code class="cmd">,to</code>, <code class="cmd">,mute</code>, <code class="cmd">,unmute</code>. <code class="cmd">,timeouts</code> lists everyone who is timed out.</li>
+              </ul>
+              <h3>Warnings</h3>
+              <ul>
+                <li><code class="cmd">,warn &lt;member&gt; [reason]</code> DMs the member the reason. <code class="cmd">,warnings</code> (alias <code class="cmd">,warns</code>) views them; <code class="cmd">,clearwarns &lt;member&gt;</code> clears all. Moderate Members. To remove one warning, use <code class="cmd">,delwarn</code> in Cases.</li>
+              </ul>
+              <h3>Purge</h3>
+              <p>Manage Messages. Aliases: <code class="cmd">,clear</code>, <code class="cmd">,c</code>. <code class="cmd">,purge &lt;amount&gt; [member]</code> bulk-deletes messages, optionally from one member. Filters include <code class="cmd">after</code>, <code class="cmd">before</code>, <code class="cmd">between</code>, <code class="cmd">bots</code>, <code class="cmd">commands</code>, <code class="cmd">contains</code>, <code class="cmd">embeds</code>, <code class="cmd">emojis</code>, <code class="cmd">endswith</code>, <code class="cmd">files</code>, <code class="cmd">humans</code>, <code class="cmd">images</code>, <code class="cmd">invites</code>, <code class="cmd">links</code>, <code class="cmd">mentions</code>, <code class="cmd">reactions</code>, <code class="cmd">startswith</code>, <code class="cmd">stickers</code>, <code class="cmd">user</code> (even if they left), and <code class="cmd">webhooks</code>. Syntax for each is on the <a href="commands.html#moderation">commands page</a>.</p>
+              <h3>Channels</h3>
+              <ul>
+                <li><code class="cmd">,lock</code> / <code class="cmd">,unlock</code> — stop or allow talking in this channel. <code class="cmd">,hide [channel]</code> / <code class="cmd">,unhide</code> hide or show a channel from everyone. <code class="cmd">,slowmode [seconds]</code> (alias <code class="cmd">,sm</code>). <code class="cmd">,topic &lt;text | clear&gt;</code> sets or clears this channel’s topic. Manage Channels.</li>
+                <li><code class="cmd">,lockdown all [reason]</code> locks every text channel at once (background job). <code class="cmd">,lockdown end</code> unlocks the channels it locked. <code class="cmd">,lockdown ignore &lt;channel&gt;</code> toggles a channel lockdown skips; <code class="cmd">,lockdown ignored</code> lists them.</li>
+                <li><code class="cmd">,nuke</code> — Administrator. Deletes and recreates this channel empty (asks to confirm).</li>
+              </ul>
+              <h3>Mutes and role actions</h3>
+              <ul>
+                <li><code class="cmd">,muterole create</code> makes (or reuses) a muted role and blocks it in every channel. <code class="cmd">,muterole set</code> / <code class="cmd">,muterole unset</code> use or stop using a mute role. Manage Roles.</li>
+                <li><code class="cmd">,rolemute &lt;member&gt; [duration] [reason]</code> mutes with the mute role, optionally for a time; <code class="cmd">,unrolemute</code> removes it. Moderate Members.</li>
+                <li><code class="cmd">,imute</code> / <code class="cmd">,iunmute</code> stop or allow images and embeds. <code class="cmd">,rmute</code> / <code class="cmd">,runmute</code> stop or allow reactions. Manage Messages; optional channel.</li>
+                <li><code class="cmd">,strip &lt;member&gt; [reason]</code> — Administrator. Removes all of a member’s roles (saved for restore). <code class="cmd">,restore &lt;member&gt;</code> — Manage Roles. Gives back roles saved when someone left or was stripped.</li>
+              </ul>
+              <h3>Voice</h3>
+              <p><code class="cmd">,vcmute</code> / <code class="cmd">,vcunmute</code> (Mute Members), <code class="cmd">,vcdeafen</code> / <code class="cmd">,vcundeafen</code> (Deafen Members), <code class="cmd">,vckick</code>, <code class="cmd">,vcmove &lt;member&gt; &lt;channel&gt;</code>, and <code class="cmd">,vcmoveall &lt;from&gt; &lt;to&gt;</code> (Move Members).</p>
+            </article>
+
+            <article class="docs-guide" id="jail" data-search="jail unjail roles lock channel moderate members">
+              <header class="docs-guide-head">
+              <div class="docs-module-art">
+                <picture>
+                  <source srcset="assets/modules/moderation.webp" type="image/webp">
+                  <img src="assets/modules/moderation.jpg" alt="" width="1200" height="675" loading="lazy" decoding="async">
+                </picture>
+              </div>
+                <h2><img class="feature-icon-sm" src="assets/icon-moderation.png" alt=""> Jail</h2>
+              </header>
+              <p>You need Moderate Members.</p>
+              <ul>
+                <li><code class="cmd">,jail &lt;member&gt; [reason]</code> locks the member in a jail channel and saves their roles.</li>
+                <li><code class="cmd">,unjail &lt;member&gt;</code> frees them and gives those roles back.</li>
+              </ul>
+            </article>
+
+            <article class="docs-guide" id="cases" data-search="cases case delete export list reason cases clear mod delwarn history modstats notes add remove staff">
+              <header class="docs-guide-head">
+              <div class="docs-module-art">
+                <picture>
+                  <source srcset="assets/modules/cases.webp" type="image/webp">
+                  <img src="assets/modules/cases.jpg" alt="" width="1200" height="675" loading="lazy" decoding="async">
+                </picture>
+              </div>
+                <h2><img class="feature-icon-sm" src="assets/icon-moderation.png" alt=""> Cases</h2>
+              </header>
+              <p>Moderation cases, history, and private staff notes. Most commands need Moderate Members; deleting or clearing cases and notes needs Manage Server. Changing a case’s reason needs Moderate Members for your own cases, or Manage Server.</p>
+              <ul>
+                <li><code class="cmd">,case &lt;number&gt;</code> views a case. <code class="cmd">,case list</code> shows every case, newest first. <code class="cmd">,case reason &lt;number&gt; &lt;reason&gt;</code> changes a reason. <code class="cmd">,case delete &lt;number&gt;</code> deletes one. <code class="cmd">,case export</code> downloads every case as a spreadsheet file.</li>
+                <li><code class="cmd">,cases &lt;user&gt;</code> shows a user’s cases. <code class="cmd">,cases mod &lt;moderator&gt;</code> shows cases made by a moderator. <code class="cmd">,cases clear &lt;user&gt;</code> deletes all of a user’s cases (asks to confirm).</li>
+                <li><code class="cmd">,history &lt;user&gt;</code> shows a user’s status, warnings, and cases in one place. <code class="cmd">,modstats [moderator]</code> shows how many actions a moderator took.</li>
+                <li><code class="cmd">,delwarn &lt;user&gt; &lt;number&gt;</code> removes one warning from a member.</li>
+                <li><code class="cmd">,notes &lt;user&gt;</code> shows private staff notes. <code class="cmd">,notes add &lt;user&gt; &lt;text&gt;</code> adds one; <code class="cmd">,notes remove &lt;user&gt; &lt;number&gt;</code> removes one; <code class="cmd">,notes clear &lt;user&gt;</code> clears them (Manage Server).</li>
+              </ul>
+            </article>
+
+            <article class="docs-guide" id="automod" data-search="automod filter action caps emoji exempt invites links log massmention newlines repeat reset spam status test timeout whitelist words zalgo am">
+              <header class="docs-guide-head">
+              <div class="docs-module-art">
+                <picture>
+                  <source srcset="assets/modules/automod.webp" type="image/webp">
+                  <img src="assets/modules/automod.jpg" alt="" width="1200" height="675" loading="lazy" decoding="async">
+                </picture>
+              </div>
+                <h2>Automod</h2>
+              </header>
+              <p>Auto-moderation filters. You need Manage Server. Alias: <code class="cmd">,automod</code> or <code class="cmd">,am</code>. A filter always deletes a matching message. <code class="cmd">,filter action</code> (alias <code class="cmd">,filter punish</code>) also sets whether offenders are warned, timed out, or kicked — delete, warn, timeout, or kick.</p>
+              <ul>
+                <li>Turn a filter on or off: <code class="cmd">,filter caps</code> (optional percent and min letters), <code class="cmd">emoji</code> (limit), <code class="cmd">invites</code>, <code class="cmd">links</code>, <code class="cmd">massmention</code> (limit), <code class="cmd">newlines</code> (max lines), <code class="cmd">repeat</code> (times), <code class="cmd">spam</code> (messages and seconds), <code class="cmd">zalgo</code>, <code class="cmd">attachments</code> (max files), <code class="cmd">chars</code> (max characters), <code class="cmd">everyone</code> (fake @everyone/@here), <code class="cmd">spoilers</code>, and <code class="cmd">stickers</code>.</li>
+                <li><code class="cmd">,filter words add &lt;words&gt;</code> blocks words (comma separated; your message is deleted). <code class="cmd">list</code> shows blocked words (spoilered); <code class="cmd">remove</code> unblocks; <code class="cmd">clear</code> unblocks every word (asks to confirm).</li>
+                <li><code class="cmd">,filter whitelist add &lt;domain&gt;</code> allows links to a domain and its subdomains when the link filter is on. <code class="cmd">list</code> and <code class="cmd">remove</code> manage that list.</li>
+                <li><code class="cmd">,filter exempt add &lt;role | channel&gt;</code> makes a role, channel, or category skip the filters. <code class="cmd">list</code> and <code class="cmd">remove</code> manage exemptions.</li>
+                <li><code class="cmd">,filter regex add &lt;pattern&gt;</code> blocks messages matching a custom pattern (safe patterns only; advanced). <code class="cmd">list</code> and <code class="cmd">remove</code> manage those patterns.</li>
+                <li><code class="cmd">,filter log &lt;channel | off&gt;</code> sets where filter hits are logged. <code class="cmd">,filter timeout &lt;duration&gt;</code> sets how long the timeout action lasts. <code class="cmd">,filter status</code> shows every filter’s settings. <code class="cmd">,filter test &lt;text&gt;</code> checks which text filters a message would trip. <code class="cmd">,filter reset</code> turns everything off and clears lists (asks to confirm).</li>
+              </ul>
+            </article>
+
+            <article class="docs-guide" id="security" data-search="security antinuke antiraid an raid whitelist threshold punish joins age action off by default server owner">
+              <header class="docs-guide-head">
+              <div class="docs-module-art">
+                <picture>
+                  <source srcset="assets/modules/security.webp" type="image/webp">
+                  <img src="assets/modules/security.jpg" alt="" width="1200" height="675" loading="lazy" decoding="async">
+                </picture>
+              </div>
+                <h2><img class="feature-icon-sm" src="assets/icon-antinuke.png" alt=""> Security</h2>
+              </header>
+              <p>Antinuke and antiraid are <strong>off by default</strong>. Nothing in this module runs until you turn it on.</p>
+              <h3>Antinuke</h3>
+              <p>Server owner only. Alias: <code class="cmd">,an</code>. Stops rogue admins from nuking the server.</p>
+              <ul>
+                <li><code class="cmd">,antinuke on</code> / <code class="cmd">,antinuke off</code></li>
+                <li><code class="cmd">,antinuke punish &lt;ban | kick | strip&gt;</code> — alias <code class="cmd">punishment</code></li>
+                <li><code class="cmd">,antinuke threshold &lt;actions&gt; [seconds=10]</code> — default is 3 actions in 10s. Alias: <code class="cmd">limit</code></li>
+                <li><code class="cmd">,antinuke whitelist [user]</code> toggles a trusted user or bot. Aliases: <code class="cmd">wl</code>, <code class="cmd">trust</code></li>
+              </ul>
+              <h3>Antiraid</h3>
+              <p>Manage Server. Aliases: <code class="cmd">,raid</code>. Stops mass-join raids and brand-new accounts.</p>
+              <ul>
+                <li><code class="cmd">,antiraid on</code> / <code class="cmd">,antiraid off</code></li>
+                <li><code class="cmd">,antiraid joins &lt;count&gt; [seconds=10]</code> starts raid mode. Alias: <code class="cmd">massjoin</code></li>
+                <li><code class="cmd">,antiraid age &lt;days | off&gt;</code> sets a minimum account age. Alias: <code class="cmd">accountage</code></li>
+                <li><code class="cmd">,antiraid action &lt;kick | ban&gt;</code> — alias <code class="cmd">punish</code></li>
+                <li><code class="cmd">,antiraid end</code> ends raid mode early. Alias: <code class="cmd">stop</code></li>
+              </ul>
+            </article>
+
+            <article class="docs-guide" id="welcome" data-search="welcome goodbye join leave message test delete card image pillow {user} {name} {server} {count} {avatar}">
+              <header class="docs-guide-head">
+              <div class="docs-module-art">
+                <picture>
+                  <source srcset="assets/modules/config.webp" type="image/webp">
+                  <img src="assets/modules/config.jpg" alt="" width="1200" height="675" loading="lazy" decoding="async">
+                </picture>
+              </div>
+                <h2><img class="feature-icon-sm" src="assets/icon-welcome.png" alt=""> Welcome &amp; Goodbye</h2>
+              </header>
+              <p>You need Manage Server. Text (and embed JSON) can use <code class="cmd">{user}</code>, <code class="cmd">{name}</code>, <code class="cmd">{server}</code>, <code class="cmd">{count}</code>, and <code class="cmd">{avatar}</code>.</p>
+              <h3>Welcome</h3>
+              <p><code class="cmd">,welcome &lt;channel | message &lt;text&gt; | test | delete&gt;</code></p>
+              <ul>
+                <li><code class="cmd">,welcome #channel</code> sets where join messages go.</li>
+                <li><code class="cmd">,welcome message &lt;text or JSON&gt;</code> sets the text or an embed (see Embeds).</li>
+                <li><code class="cmd">,welcome test</code> sends a preview. <code class="cmd">,welcome delete</code> removes the join message.</li>
+              </ul>
+              <h3>Goodbye</h3>
+              <p><code class="cmd">,goodbye</code> works the same way. <code class="cmd">,leave</code> is an alias.</p>
+              <h3>Welcome card</h3>
+              <p><code class="cmd">,welcome card on</code> adds a Pillow image card to welcome messages. <code class="cmd">,welcome card off</code> turns it off. <code class="cmd">,welcome card test [member]</code> previews the card here. Alias: <code class="cmd">,welcome card image</code> on the parent command.</p>
+            </article>
+
+            <article class="docs-guide" id="logging" data-search="logging logs log off channel">
+              <header class="docs-guide-head">
+              <div class="docs-module-art">
+                <picture>
+                  <source srcset="assets/modules/config.webp" type="image/webp">
+                  <img src="assets/modules/config.jpg" alt="" width="1200" height="675" loading="lazy" decoding="async">
+                </picture>
+              </div>
+                <h2><img class="feature-icon-sm" src="assets/icon-logging.png" alt=""> Logging</h2>
+              </header>
+              <p>You need Manage Server. Aliases: <code class="cmd">,logs</code>, <code class="cmd">,logging</code>.</p>
+              <ul>
+                <li><code class="cmd">,log [channel]</code> sends server logs to a channel. <code class="cmd">,log off [category | all]</code> stops one category, or all logging.</li>
+                <li><code class="cmd">,log set &lt;category | all&gt; &lt;channel&gt;</code> sends one category to its own channel. <code class="cmd">,log on &lt;category&gt;</code> turns a category back on.</li>
+                <li><code class="cmd">,log categories</code> lists what each category covers. <code class="cmd">,log status</code> shows where each category logs. <code class="cmd">,log test</code> sends a test to every log channel.</li>
+                <li><code class="cmd">,log ignore &lt;channel | member | role&gt;</code> toggles a skip for message logs. <code class="cmd">,log ignored</code> lists what message logs skip.</li>
+              </ul>
+            </article>
+
+            <article class="docs-guide" id="prefix" data-search="prefix setprefix reset mention default comma setup wizard quicksetup server botnick verification afkchannel">
+              <header class="docs-guide-head">
+              <div class="docs-module-art">
+                <picture>
+                  <source srcset="assets/modules/config.webp" type="image/webp">
+                  <img src="assets/modules/config.jpg" alt="" width="1200" height="675" loading="lazy" decoding="async">
+                </picture>
+              </div>
+                <h2>Prefix</h2>
+              </header>
+              <p>The default prefix is <code class="cmd">,</code>. Mentioning the bot, as in <code class="cmd">@Gatorline help</code>, always works.</p>
+              <p><code class="cmd">,prefix</code> shows the current prefix. <code class="cmd">,prefix !</code> changes it (Manage Server). <code class="cmd">,prefix reset</code> puts it back to a comma. Alias: <code class="cmd">,setprefix</code>.</p>
+              <h3>Setup wizard</h3>
+              <p>Administrators can run <code class="cmd">,setup</code> for a 5-step button wizard that covers logs, welcome, VoiceMaster, tickets and automod. It shows a summary first. Aliases: <code class="cmd">,wizard</code>, <code class="cmd">,quicksetup</code>.</p>
+              <h3>Server settings</h3>
+              <p>Manage Server (and sometimes Manage Channels) for these. <code class="cmd">,server name</code>, <code class="cmd">icon</code>, <code class="cmd">banner</code>, <code class="cmd">splash</code>, and <code class="cmd">description</code> change this server’s profile. <code class="cmd">,server afkchannel</code> and <code class="cmd">,server afktimeout</code> set the AFK voice channel. <code class="cmd">,server verification</code>, <code class="cmd">contentfilter</code>, <code class="cmd">notifications</code>, and <code class="cmd">systemchannel</code> cover safety and system messages. <code class="cmd">,botnick</code> changes Gatorline’s nickname here (empty resets it).</p>
+            </article>
+
+            <article class="docs-guide" id="embeds" data-search="embeds embed send json color hex timestamp content fences ce createembed welcome goodbye ticket autoresponder">
+              <header class="docs-guide-head">
+              <div class="docs-module-art">
+                <picture>
+                  <source srcset="assets/modules/embeds.webp" type="image/webp">
+                  <img src="assets/modules/embeds.jpg" alt="" width="1200" height="675" loading="lazy" decoding="async">
+                </picture>
+              </div>
+                <h2>Embeds</h2>
+              </header>
+              <p>You need Manage Messages. <code class="cmd">,embed &lt;json&gt;</code> sends a custom embed in the current channel. <code class="cmd">,embed send #channel &lt;json&gt;</code> sends it somewhere else. Aliases: <code class="cmd">,ce</code>, <code class="cmd">,createembed</code>.</p>
+              <p><code class="cmd">,embed builder [saved name]</code> builds an embed with buttons and forms, then send or save it. Aliases: <code class="cmd">build</code>, <code class="cmd">create</code>, <code class="cmd">new</code>.</p>
+              <p><code class="cmd">,embed preview &lt;json&gt;</code> DMs you a preview. <code class="cmd">,embed raw &lt;message link&gt;</code> gives a message’s embed as JSON you can edit and reuse. <code class="cmd">,embed edit &lt;message link&gt; &lt;json&gt;</code> replaces one of Gatorline’s messages with new embed JSON. <code class="cmd">,embed linkbutton &lt;message link&gt; &lt;label | clear&gt; [url]</code> adds a link button to one of Gatorline’s embed messages (clear removes them).</p>
+              <p><code class="cmd">,embed save &lt;name&gt; &lt;json&gt;</code> saves embed JSON under a name. <code class="cmd">,embed load &lt;name&gt; [channel]</code> sends a saved embed. <code class="cmd">,embed saved</code> lists them, and <code class="cmd">,embed unsave &lt;name&gt;</code> deletes one.</p>
+              <p>The JSON is Discord’s standard embed object. Color can be an integer or <code class="cmd">#hex</code>; if you leave color out, Gatorline uses plain gray (<code class="cmd">#2B2D31</code>). <code class="cmd">timestamp</code> can be ISO-8601 or <code class="cmd">"now"</code>. Code fences around the JSON are stripped. Also accepted: <code class="cmd">{"embed":{…},"content":"…"}</code> and <code class="cmd">{"embeds":[{…}]}</code> (the first embed is used).</p>
+              <p>The same format works in <code class="cmd">,welcome message</code>, <code class="cmd">,goodbye message</code>, <code class="cmd">,ticket setup</code>, and <code class="cmd">,autoresponder add</code>. Variables: <code class="cmd">{user}</code> <code class="cmd">{name}</code> <code class="cmd">{server}</code> <code class="cmd">{count}</code> <code class="cmd">{avatar}</code>.</p>
+              <p>The <a href="embed.html">embed builder</a> copies this JSON, or a ready <code class="cmd">,embed send</code> command. The same format is also accepted by <code class="cmd">,sticky add</code>.</p>
+            </article>
+
+            <article class="docs-guide" id="sticky" data-search="sticky stickymessage add clear edit every list remove view channel bottom embed">
+              <header class="docs-guide-head">
+              <div class="docs-module-art">
+                <picture>
+                  <source srcset="assets/modules/sticky.webp" type="image/webp">
+                  <img src="assets/modules/sticky.jpg" alt="" width="1200" height="675" loading="lazy" decoding="async">
+                </picture>
+              </div>
+                <h2>Sticky messages</h2>
+              </header>
+              <p>Keep a message at the bottom of a channel. You need Manage Messages, except <code class="cmd">,sticky clear</code>, which needs Manage Server and asks to confirm. Alias: <code class="cmd">,stickymessage</code>.</p>
+              <ul>
+                <li><code class="cmd">,sticky add &lt;channel&gt; &lt;text or embed JSON&gt;</code> adds a sticky. <code class="cmd">,sticky edit &lt;channel&gt; &lt;text or embed JSON&gt;</code> changes it.</li>
+                <li><code class="cmd">,sticky every &lt;channel&gt; &lt;messages&gt;</code> reposts after this many messages (1–100).</li>
+                <li><code class="cmd">,sticky list</code> shows every sticky. <code class="cmd">,sticky view &lt;channel&gt;</code> shows a sticky’s raw text. <code class="cmd">,sticky remove &lt;channel&gt;</code> removes one. <code class="cmd">,sticky clear</code> removes every sticky.</li>
+              </ul>
+            </article>
+
+            <article class="docs-guide" id="tickets" data-search="tickets ticket setup support log claim close add remove rename transcript panel form questions">
+              <header class="docs-guide-head">
+              <div class="docs-module-art">
+                <picture>
+                  <source srcset="assets/modules/tickets.webp" type="image/webp">
+                  <img src="assets/modules/tickets.jpg" alt="" width="1200" height="675" loading="lazy" decoding="async">
+                </picture>
+              </div>
+                <h2><img class="feature-icon-sm" src="assets/icon-tickets.png" alt=""> Tickets</h2>
+              </header>
+              <p>Private support tickets with a button panel. Setup needs Manage Server; staff work uses the support role. Aliases: <code class="cmd">,tickets</code>, <code class="cmd">,t</code>.</p>
+              <figure class="docs-shot">
+                <img src="assets/mockups/ticket-panel.png" alt="Example ticket panel with an Open Ticket button" width="1200" height="520" loading="lazy" decoding="async">
+                <figcaption>Example panel</figcaption>
+              </figure>
+
+              <ol>
+                <li><code class="cmd">,ticket setup #channel [text or embed JSON]</code> posts the Open Ticket panel. Alias: <code class="cmd">panel</code>.</li>
+                <li><code class="cmd">,ticket support @role</code> sets who can see and claim tickets. Aliases: <code class="cmd">role</code>, <code class="cmd">staff</code>.</li>
+                <li><code class="cmd">,ticket log #channel</code> is where transcripts go (it defaults to the <code class="cmd">,log</code> channel). Aliases: <code class="cmd">logs</code>, <code class="cmd">transcripts</code>.</li>
+              </ol>
+              <p>Inside a ticket, staff can <code class="cmd">,ticket claim</code>, <code class="cmd">,ticket unclaim</code> (release a ticket you claimed), <code class="cmd">,ticket close</code> (close saves a .txt transcript), <code class="cmd">,ticket transcript</code> (save a transcript without closing), <code class="cmd">,ticket add @user</code>, <code class="cmd">,ticket remove @user</code>, and <code class="cmd">,ticket rename &lt;name&gt;</code>. <code class="cmd">,ticket list</code> lists every open ticket. <code class="cmd">,ticket open</code> opens a ticket for a member.</p>
+              <h3>Forms</h3>
+              <p>You can ask up to five questions before a ticket opens. <code class="cmd">,ticket form add [long:] [optional:] &lt;question&gt; [| hint]</code> adds one (45 characters). <code class="cmd">,ticket form remove</code>, <code class="cmd">,ticket form clear</code>, <code class="cmd">,ticket form title</code>, and <code class="cmd">,ticket form preview</code> manage the form. Alias: <code class="cmd">,ticket forms</code>.</p>
+            </article>
+
+            <article class="docs-guide" id="roles" data-search="button roles buttonrole post add clear list unique remove role give take all bots humans cancel color create delete hoist icon in info mentionable rename status nick decancer dehoist force forced resetall unforce br rolemenu dropdown selectroles">
+              <header class="docs-guide-head">
+              <div class="docs-module-art">
+                <picture>
+                  <source srcset="assets/modules/roles.webp" type="image/webp">
+                  <img src="assets/modules/roles.jpg" alt="" width="1200" height="675" loading="lazy" decoding="async">
+                </picture>
+              </div>
+                <h2><img class="feature-icon-sm" src="assets/icon-roles.png" alt=""> Roles</h2>
+              </header>
+              <h3>Button roles</h3>
+              <p>You need Manage Roles. Aliases: <code class="cmd">,br</code>, <code class="cmd">,buttonroles</code>.</p>
+              <ul>
+                <li><code class="cmd">,buttonrole post &lt;channel&gt; &lt;text&gt;</code> posts an embed to add role buttons to.</li>
+                <li><code class="cmd">,buttonrole add &lt;message&gt; &lt;role&gt; [emoji] [label]</code> adds a role button to Gatorline’s message. <code class="cmd">,buttonrole remove &lt;message&gt; &lt;role&gt;</code> removes one; <code class="cmd">,buttonrole list</code> shows roles on a message’s buttons; <code class="cmd">,buttonrole clear &lt;message&gt;</code> removes every button.</li>
+                <li><code class="cmd">,buttonrole unique &lt;message&gt; &lt;on | off&gt;</code> lets members pick only one role from a message.</li>
+              </ul>
+              <h3>Role management</h3>
+              <p><code class="cmd">,role &lt;member&gt; &lt;role&gt;</code> toggles a role on a member. <code class="cmd">,role add</code> / <code class="cmd">,role remove</code> give or take a role. Manage Roles, except <code class="cmd">,role info</code>, which needs no extra permission and shows a role’s full permissions and members.</p>
+              <ul>
+                <li>Create and edit: <code class="cmd">,role create &lt;name&gt; [#hex]</code>, <code class="cmd">,role delete</code> (asks to confirm), <code class="cmd">,role rename</code>, <code class="cmd">,role color</code>, <code class="cmd">,role hoist</code>, <code class="cmd">,role mentionable</code>, and <code class="cmd">,role icon</code> (boost level 2; emoji, url, attachment, or remove).</li>
+                <li>Mass jobs (background): <code class="cmd">,role all [add | remove] &lt;role&gt;</code> for every member, <code class="cmd">,role humans</code> for humans, <code class="cmd">,role bots</code> for bots, and <code class="cmd">,role in [add | remove] &lt;has role&gt; &lt;role&gt;</code> for everyone in another role. <code class="cmd">,role status</code> shows progress; <code class="cmd">,role cancel</code> stops the running job.</li>
+              </ul>
+              <p>Permission tools (Manage Roles; you can only grant permissions you have): <code class="cmd">,role compare</code> compares two roles’ permissions, <code class="cmd">,role copy</code> duplicates a role’s permissions, color and hoist, <code class="cmd">,role grant</code> and <code class="cmd">,role revoke</code> add or remove permissions, and <code class="cmd">,role position</code> moves a role up or down.</p>
+              <h3>Nicknames</h3>
+              <p>Manage Nicknames, except <code class="cmd">,nick resetall</code>, which needs Manage Server, asks to confirm, and runs as a background job.</p>
+              <ul>
+                <li><code class="cmd">,nick &lt;member&gt; [nickname]</code> changes or resets a nickname.</li>
+                <li><code class="cmd">,nick decancer &lt;member&gt;</code> turns fancy unicode names into plain text. <code class="cmd">,nick dehoist</code> strips leading symbols like ! from names (background job).</li>
+                <li><code class="cmd">,nick force &lt;member&gt; &lt;nickname&gt;</code> locks a nickname so it changes back. <code class="cmd">,nick forced</code> lists forced nicknames; <code class="cmd">,nick unforce</code> unlocks one.</li>
+              </ul>
+              <h3>Role menus</h3>
+              <p>Dropdown self-role menus. You need Manage Roles. Aliases: <code class="cmd">,rolemenus</code>, <code class="cmd">,selectroles</code>, <code class="cmd">,dropdownroles</code>.</p>
+              <ul>
+                <li><code class="cmd">,rolemenu create &lt;name&gt; [placeholder]</code> makes a menu. <code class="cmd">,rolemenu add &lt;name&gt; &lt;role&gt; [emoji] [description]</code> adds a role (posted menus update). <code class="cmd">,rolemenu remove</code> takes a role off, and <code class="cmd">,rolemenu delete</code> deletes a menu (asks to confirm).</li>
+                <li><code class="cmd">,rolemenu post &lt;name&gt; [channel] [text]</code> posts a menu. <code class="cmd">,rolemenu limit &lt;name&gt; &lt;min&gt; [max]</code> sets how many roles people must and can pick. <code class="cmd">,rolemenu required &lt;name&gt; &lt;role | off&gt;</code> limits who can use it.</li>
+                <li><code class="cmd">,rolemenu list</code> lists every menu. <code class="cmd">,rolemenu info &lt;name&gt;</code> shows a menu’s roles, limits and posts.</li>
+              </ul>
+            </article>
+
+            <article class="docs-guide" id="reactionroles" data-search="reaction roles reactionrole rr emoji unique clear reset add remove list">
+              <header class="docs-guide-head">
+              <div class="docs-module-art">
+                <picture>
+                  <source srcset="assets/modules/reactionroles.webp" type="image/webp">
+                  <img src="assets/modules/reactionroles.jpg" alt="" width="1200" height="675" loading="lazy" decoding="async">
+                </picture>
+              </div>
+                <h2><img class="feature-icon-sm" src="assets/icon-roles.png" alt=""> Reaction roles</h2>
+              </header>
+              <p>Give roles when members react to a message. You need Manage Roles, except <code class="cmd">,reactionrole reset</code>, which needs Manage Server and asks to confirm. Aliases: <code class="cmd">,rr</code>, <code class="cmd">,reactionroles</code>.</p>
+              <ul>
+                <li><code class="cmd">,reactionrole add &lt;message&gt; &lt;emoji&gt; &lt;role&gt;</code> links an emoji on a message to a role. <code class="cmd">,reactionrole remove &lt;message&gt; &lt;emoji&gt;</code> unlinks one.</li>
+                <li><code class="cmd">,reactionrole list</code> shows every reaction role. <code class="cmd">,reactionrole clear &lt;message&gt;</code> removes every reaction role from a message. <code class="cmd">,reactionrole reset</code> deletes every reaction role in the server.</li>
+                <li><code class="cmd">,reactionrole unique &lt;message&gt; &lt;on | off&gt;</code> lets members pick only one role from a message.</li>
+              </ul>
+            </article>
+
+            <article class="docs-guide" id="voicemaster" data-search="voicemaster voice vm setup reset interface name rename limit permit reject transfer style classic minimal buttons join to create voice controls">
+              <header class="docs-guide-head">
+              <div class="docs-module-art">
+                <picture>
+                  <source srcset="assets/modules/voice.webp" type="image/webp">
+                  <img src="assets/modules/voice.jpg" alt="" width="1200" height="675" loading="lazy" decoding="async">
+                </picture>
+              </div>
+                <h2>VoiceMaster</h2>
+              </header>
+              <p>Manage Server is required to set it up. Alias: <code class="cmd">,vm</code>.</p>
+              <figure class="docs-shot vm-docs-panel">
+                <div class="vm-panel-card" role="group" aria-label="Default VoiceMaster panel">
+                  <p class="vm-panel-hint">Manage your channel with the buttons below.</p>
+                  <div class="vm-panel-grid" aria-hidden="true">
+                    <span class="vm-panel-btn"><img src="assets/vm/lock.png" alt="" width="24" height="24"></span>
+                    <span class="vm-panel-btn"><img src="assets/vm/unlock.png" alt="" width="24" height="24"></span>
+                    <span class="vm-panel-btn"><img src="assets/vm/ghost.png" alt="" width="24" height="24"></span>
+                    <span class="vm-panel-btn"><img src="assets/vm/reveal.png" alt="" width="24" height="24"></span>
+                    <span class="vm-panel-btn"><img src="assets/vm/claim.png" alt="" width="24" height="24"></span>
+                    <span class="vm-panel-btn"><img src="assets/vm/disconnect.png" alt="" width="24" height="24"></span>
+                    <span class="vm-panel-btn"><img src="assets/vm/activity.png" alt="" width="24" height="24"></span>
+                    <span class="vm-panel-btn"><img src="assets/vm/view.png" alt="" width="24" height="24"></span>
+                    <span class="vm-panel-btn"><img src="assets/vm/increase.png" alt="" width="24" height="24"></span>
+                    <span class="vm-panel-btn"><img src="assets/vm/decrease.png" alt="" width="24" height="24"></span>
+                  </div>
+                  <p class="vm-panel-join">Join <strong>Join to Create</strong> to get your own channel.</p>
+                </div>
+                <figcaption>The default VoiceMaster panel: a one-line hint, the 10 original emoji buttons in two rows, and a line pointing to Join to Create. There is no title on the panel.</figcaption>
+              </figure>
+              <ol>
+                <li><code class="cmd">,voicemaster setup</code> creates Join to Create and the interface panel.</li>
+                <li>Temporary voice channels are yours to control with the panel, or with <code class="cmd">,voicemaster name</code> (alias <code class="cmd">,vm rename</code>), <code class="cmd">,voicemaster limit</code> (0–99), <code class="cmd">permit</code>, <code class="cmd">reject</code>, and <code class="cmd">transfer</code>.</li>
+                <li>The default panel style is <code class="cmd">minimal</code>. <code class="cmd">,vm style classic</code> (or <code class="cmd">,voicemaster style classic</code>) brings back the usage list. <code class="cmd">,vm style buttons</code> is the image buttons only. <code class="cmd">,vm style minimal</code> returns to the default card. This needs Manage Server, and reposts the panel in the interface channel when one is set.</li>
+                <li><code class="cmd">,voicemaster interface [channel]</code> reposts the control panel. <code class="cmd">,voicemaster reset</code> removes VoiceMaster.</li>
+              </ol>
+            </article>
+
+            <article class="docs-guide" id="giveaways" data-search="giveaways giveaway start end reroll list gw prize winners duration">
+              <header class="docs-guide-head">
+              <div class="docs-module-art">
+                <picture>
+                  <source srcset="assets/modules/giveaways.webp" type="image/webp">
+                  <img src="assets/modules/giveaways.jpg" alt="" width="1200" height="675" loading="lazy" decoding="async">
+                </picture>
+              </div>
+                <h2>Giveaways</h2>
+              </header>
+              <p>You need Manage Server. Alias: <code class="cmd">,gw</code>. People enter with a button.</p>
+              <ul>
+                <li><code class="cmd">,giveaway start &lt;duration&gt; &lt;winners&gt; &lt;prize&gt;</code> — alias <code class="cmd">create</code></li>
+                <li><code class="cmd">,giveaway end [message id]</code> ends it now. Alias: <code class="cmd">stop</code></li>
+                <li><code class="cmd">,giveaway reroll [message id] [winners]</code> picks new winners.</li>
+                <li><code class="cmd">,giveaway list</code> shows running giveaways. <code class="cmd">,giveaway entries</code> lists everyone who entered. <code class="cmd">,giveaway require</code> limits entry to a role. <code class="cmd">,giveaway cancel</code> stops a giveaway without picking winners (asks to confirm).</li>
+              </ul>
+            </article>
+
+            <article class="docs-guide" id="starboard" data-search="starboard star sb threshold emoji channel off">
+              <header class="docs-guide-head">
+              <div class="docs-module-art">
+                <picture>
+                  <source srcset="assets/modules/starboard.webp" type="image/webp">
+                  <img src="assets/modules/starboard.jpg" alt="" width="1200" height="675" loading="lazy" decoding="async">
+                </picture>
+              </div>
+                <h2>Starboard</h2>
+              </header>
+              <p>You need Manage Server. <code class="cmd">,starboard #channel [threshold] [emoji]</code> reposts popular messages there. <code class="cmd">,starboard off</code> turns it off. Aliases: <code class="cmd">,sb</code>, <code class="cmd">,star</code>.</p>
+              <ul>
+                <li><code class="cmd">,starboard channel</code>, <code class="cmd">threshold</code> (1–100), and <code class="cmd">emoji</code> change those settings. <code class="cmd">,starboard settings</code> shows them.</li>
+                <li><code class="cmd">,starboard ignore &lt;channel&gt;</code> toggles a channel that can’t be starred. <code class="cmd">,starboard selfstar &lt;on | off&gt;</code> controls whether authors’ own stars count. <code class="cmd">,starboard random</code> shows a random starboard post. <code class="cmd">,starboard stats</code> shows settings and how many posts made it.</li>
+              </ul>
+            </article>
+
+            <article class="docs-guide" id="autoresponder" data-search="autoresponder autoresponse autoreply trigger response embed json add remove list">
+              <header class="docs-guide-head">
+              <div class="docs-module-art">
+                <picture>
+                  <source srcset="assets/modules/autoresponder.webp" type="image/webp">
+                  <img src="assets/modules/autoresponder.jpg" alt="" width="1200" height="675" loading="lazy" decoding="async">
+                </picture>
+              </div>
+                <h2>Autoresponder</h2>
+              </header>
+              <p>You need Manage Server. Aliases: <code class="cmd">,autoresponse</code>, <code class="cmd">,autoreply</code>.</p>
+              <ul>
+                <li><code class="cmd">,autoresponder add &lt;trigger&gt;, &lt;response or embed JSON&gt;</code></li>
+                <li><code class="cmd">,autoresponder list</code></li>
+                <li><code class="cmd">,autoresponder remove &lt;trigger&gt;</code> — aliases <code class="cmd">delete</code>, <code class="cmd">del</code></li>
+              </ul>
+            </article>
+
+
+            <article class="docs-guide" id="levels" data-search="levels leveling xp rank card background navy crimson jade gold reward multiplier ignore voice cooldown enable disable">
+              <header class="docs-guide-head">
+                <h2>Levels</h2>
+              </header>
+              <p>Levels start off. An admin turns them on with <code class="cmd">,levels enable</code> (Manage Server). XP already earned is kept if you later run <code class="cmd">,levels disable</code>.</p>
+              <p>The default level-up message is <code class="cmd">GG {user}, you reached **level {level}**</code>. Message XP defaults to 15–25 every 60 seconds. Voice XP is on by default (2+ people in the channel, not deafened).</p>
+              <ul>
+                <li><code class="cmd">,rank [member]</code> shows a rank card (level, XP, and server rank). <code class="cmd">,rank background [navy | crimson | jade | gold]</code> picks a background; the shop can unlock more.</li>
+                <li><code class="cmd">,levels channel &lt;channel | current | dm | off&gt;</code> sets where level-up messages go. <code class="cmd">,levels message &lt;text | reset&gt;</code> changes the text. <code class="cmd">,levels test</code> previews it.</li>
+                <li><code class="cmd">,levels rate</code>, <code class="cmd">,levels cooldown</code>, <code class="cmd">,levels voice</code>, <code class="cmd">,levels ignore</code>, <code class="cmd">,levels multiplier</code>, and <code class="cmd">,levels reward</code> control XP and role rewards. <code class="cmd">,levels stack</code> keeps every reward role or only the highest.</li>
+                <li><code class="cmd">,levels settings</code> lists every setting. <code class="cmd">,levels export</code> / <code class="cmd">,levels import</code> move XP as JSON. <code class="cmd">,xp</code> edits one member’s XP.</li>
+              </ul>
+              <p>Full syntax is on the <a href="commands.html#levels">commands page</a>.</p>
+            </article>
+
+            <article class="docs-guide" id="economy" data-search="economy eco shop buy sell inventory gift pay daily weekly work beg crime rob gamble blackjack fish mine hunt dig chop craft job pet heist lottery">
+              <header class="docs-guide-head">
+                <h2>Economy</h2>
+              </header>
+              <p>Virtual currency only. Members can earn, bank, shop, and (if the server leaves them on) gamble or rob. Admins configure it with <code class="cmd">,economy</code> (Manage Server). <code class="cmd">,economy settings</code> shows every setting.</p>
+              <ul>
+                <li>Earn: <code class="cmd">,daily</code>, <code class="cmd">,weekly</code>, <code class="cmd">,work</code>, <code class="cmd">,beg</code>, <code class="cmd">,crime</code>, and <code class="cmd">,rob &lt;member&gt;</code>. <code class="cmd">,cooldowns</code> shows when those are available again.</li>
+                <li><code class="cmd">,balance</code>, <code class="cmd">,deposit</code>, <code class="cmd">,withdraw</code>, <code class="cmd">,pay</code>, <code class="cmd">,ecotop</code>, and <code class="cmd">,transactions</code>.</li>
+                <li><code class="cmd">,shop</code>, <code class="cmd">,buy</code>, <code class="cmd">,sell</code>, <code class="cmd">,sellall</code>, <code class="cmd">,inventory</code>, <code class="cmd">,gift</code>, <code class="cmd">,trade</code>, and <code class="cmd">,use</code>. Admins add or edit items with <code class="cmd">,shop add</code> and <code class="cmd">,shop edit</code>.</li>
+                <li>Gather and craft (tools come from the shop): <code class="cmd">,fish</code> (Fishing Rod), <code class="cmd">,mine</code> (Pickaxe), <code class="cmd">,hunt</code> (Hunting Rifle), <code class="cmd">,dig</code> (Shovel), <code class="cmd">,chop</code> (Axe), <code class="cmd">,craft</code>, and <code class="cmd">,recipes</code>.</li>
+                <li>Jobs: <code class="cmd">,job list</code>, <code class="cmd">,job apply</code>, <code class="cmd">,shift</code> (hourly, a quick button task), and <code class="cmd">,job quit</code> (total shifts are kept).</li>
+                <li>Pets: <code class="cmd">,pet adopt</code>, <code class="cmd">feed</code>, <code class="cmd">play</code>, <code class="cmd">walk</code>, <code class="cmd">rename</code>, <code class="cmd">battle</code>, and <code class="cmd">release</code> (asks to confirm). <code class="cmd">,pet list</code> shows pets you can adopt.</li>
+                <li><code class="cmd">,heist &lt;member&gt;</code> plans a crew heist on someone’s bank. <code class="cmd">,lottery</code>, <code class="cmd">,lottery buy</code>, and <code class="cmd">,lottery draw</code> (Manage Server) run a server lottery (tickets cost 100, draws 24h after the first).</li>
+                <li>Games: <code class="cmd">,blackjack</code>, <code class="cmd">,coinflip</code>, <code class="cmd">,cfduel</code>, <code class="cmd">,crash</code>, <code class="cmd">,dice</code>, <code class="cmd">,highlow</code>, <code class="cmd">,horserace</code>, <code class="cmd">,roulette</code>, <code class="cmd">,rps</code>, <code class="cmd">,scratch</code>, and <code class="cmd">,slots</code>. <code class="cmd">,economy gambling</code> and <code class="cmd">,economy rob</code> turn those on or off.</li>
+              </ul>
+              <p>Full syntax is on the <a href="commands.html#economy">commands page</a>.</p>
+            </article>
+
+            <article class="docs-guide" id="roblox" data-search="roblox rbx rblx verify unverify link bind group nickname role update avatar games">
+              <header class="docs-guide-head">
+                <h2>Roblox</h2>
+              </header>
+              <p><code class="cmd">,verify &lt;roblox username&gt;</code> links a Roblox account with a one-time code in the profile. <code class="cmd">,unverify</code> unlinks it. <code class="cmd">,userinfo roblox</code> shows someone’s linked account.</p>
+              <ul>
+                <li>Lookups: <code class="cmd">,roblox user</code>, <code class="cmd">,roblox avatar</code>, <code class="cmd">,roblox group</code>, and <code class="cmd">,roblox games</code>.</li>
+                <li>Server setup (Manage Server): <code class="cmd">,roblox role &lt;role | off&gt;</code> for the verified role, <code class="cmd">,roblox nickname &lt;format | off&gt;</code>, and <code class="cmd">,roblox bind</code> / <code class="cmd">,roblox unbind</code> for group ranks. <code class="cmd">,roblox binds</code> shows the settings. <code class="cmd">,roblox update</code> re-checks roles and nickname.</li>
+              </ul>
+              <p>Full syntax is on the <a href="commands.html#roblox">commands page</a>.</p>
+            </article>
+
+            <article class="docs-guide" id="backups" data-search="backup backups template templates gaming community anime layout restore">
+              <header class="docs-guide-head">
+                <h2>Backups &amp; templates</h2>
+              </header>
+              <p><code class="cmd">,backup create [name]</code> saves roles, categories, channels, overwrites and settings (max 10). <code class="cmd">,backup list</code>, <code class="cmd">,backup info &lt;id&gt;</code>, and <code class="cmd">,backup delete &lt;id&gt;</code> manage those files. <code class="cmd">,backup load &lt;id&gt;</code> is Server Owner only: it adds everything missing from a backup, never deletes, and asks to confirm.</p>
+              <p>Built-in layouts are <code class="cmd">gaming</code>, <code class="cmd">community</code>, and <code class="cmd">anime</code>. <code class="cmd">,template list</code> shows them. <code class="cmd">,template preview &lt;gaming | community | anime&gt;</code> shows what a layout would add. <code class="cmd">,template apply &lt;gaming | community | anime&gt;</code> (Server Owner) adds missing roles and channels, asks to confirm, and does not delete existing ones. Details of each layout are on the <a href="setup.html#templates">setup page</a>. <code class="cmd">,template export</code> downloads this server’s layout as a file (no settings or members). <code class="cmd">,template import</code> adds a layout file’s missing roles and channels (attach the file, asks to confirm).</p>
+            </article>
+
+
+            <article class="docs-guide" id="fun" data-search="fun 8ball meme cat dog hug pat slap ship rate fact gif interactions">
+              <header class="docs-guide-head"><h2>Fun</h2></header>
+              <p>No special permission. <code class="cmd">,8ball</code>, <code class="cmd">,choose</code>, <code class="cmd">,rate</code>, <code class="cmd">,ship</code>, <code class="cmd">,fact</code>, <code class="cmd">,cat</code>, <code class="cmd">,dog</code>, and <code class="cmd">,meme</code> (a random meme from Reddit, no NSFW). <code class="cmd">,quirk</code> gives you (or someone) a quirk — a superpower — for today. Reaction GIFs like <code class="cmd">,hug</code> and <code class="cmd">,pat</code> can target a member and count how many times it’s happened; <code class="cmd">,interactions</code> shows those counts. Full syntax is on the <a href="commands.html#fun">commands page</a>.</p>
+            </article>
+
+            <article class="docs-guide" id="lookup" data-search="lookup botinfo calc define weather wiki urban color invite uptime membercount">
+              <header class="docs-guide-head"><h2>Lookup</h2></header>
+              <p><code class="cmd">,botinfo</code> shows Gatorline’s stats. <code class="cmd">,calc</code>, <code class="cmd">,define</code>, <code class="cmd">,wiki</code>, <code class="cmd">,urban</code>, <code class="cmd">,weather</code> (Open-Meteo), <code class="cmd">,color</code>, <code class="cmd">,time</code>, <code class="cmd">,channelinfo</code>, <code class="cmd">,inviteinfo</code>, <code class="cmd">,membercount</code>, <code class="cmd">,servericon</code>, <code class="cmd">,serverbanner</code>, <code class="cmd">,firstmessage</code>, and <code class="cmd">,uptime</code> look things up. <code class="cmd">,invite</code> gives a link to add Gatorline. Full syntax is on the <a href="commands.html#lookup">commands page</a>.</p>
+            </article>
+
+            <article class="docs-guide" id="emoji" data-search="emoji emote sticker steal yoink manage expressions enlarge">
+              <header class="docs-guide-head"><h2>Emoji &amp; stickers</h2></header>
+              <p>Adding, removing or renaming needs Manage Expressions. <code class="cmd">,emoji add</code>, <code class="cmd">,emoji remove</code>, <code class="cmd">,emoji rename</code>, <code class="cmd">,emoji list</code>, <code class="cmd">,emoji info</code>, and <code class="cmd">,emoji enlarge</code>. <code class="cmd">,steal</code> copies custom emojis (or a replied sticker) into the server. Stickers use <code class="cmd">,sticker add</code>, <code class="cmd">,sticker steal</code>, <code class="cmd">,sticker remove</code>, <code class="cmd">,sticker rename</code>, <code class="cmd">,sticker list</code>, and <code class="cmd">,sticker info</code>.</p>
+            </article>
+
+            <article class="docs-guide" id="alerts" data-search="alerts twitch youtube ttv yt go-live uploads">
+              <header class="docs-guide-head"><h2>Alerts</h2></header>
+              <p><code class="cmd">,youtube add</code> follows a YouTube channel (link, @handle, or UC id) and posts new uploads in a Discord channel. No API key. <code class="cmd">,youtube list</code>, <code class="cmd">,youtube remove</code>, <code class="cmd">,youtube message</code>, <code class="cmd">,youtube role</code>, and <code class="cmd">,youtube test</code> manage those alerts.</p>
+              <p><strong>Twitch alerts aren’t available yet.</strong> <code class="cmd">,twitch</code> can save streamers and show status, but go-live alerts stay off until a Twitch developer app is set up.</p>
+            </article>
+
+            <article class="docs-guide" id="feeds" data-search="feeds feed rss reddit atom subreddit">
+              <header class="docs-guide-head"><h2>Feeds</h2></header>
+              <p><code class="cmd">,feed add &lt;r/subreddit | feed url&gt; &lt;#channel&gt;</code> relays new Reddit posts or any RSS/Atom feed to a channel. <code class="cmd">,feed list</code>, <code class="cmd">,feed remove</code>, <code class="cmd">,feed channel</code>, and <code class="cmd">,feed test</code> manage feeds. Aliases: <code class="cmd">,rss</code>, <code class="cmd">,reddit</code>.</p>
+              <p><strong>Reddit feeds may be unreliable. RSS and Atom feeds work.</strong></p>
+            </article>
+
+            <article class="docs-guide" id="modmail" data-search="modmail mm dm thread reply areply contact block greeting">
+              <header class="docs-guide-head"><h2>Modmail</h2></header>
+              <p>Members DM Gatorline and staff answer in a thread. <code class="cmd">,modmail setup [channel]</code> (Manage Server) chooses the staff channel; an empty channel turns it off. Staff can <code class="cmd">,modmail reply</code>, <code class="cmd">,modmail areply</code> (as “Staff”), <code class="cmd">,modmail contact</code>, <code class="cmd">,modmail close</code>, <code class="cmd">,modmail list</code>, <code class="cmd">,modmail block</code>, and <code class="cmd">,modmail unblock</code>. <code class="cmd">,modmail anonymous</code> and <code class="cmd">,modmail greeting</code> set defaults.</p>
+            </article>
+
+            <article class="docs-guide" id="suggestions" data-search="suggestions suggest approve deny consider implement anonymous threads">
+              <header class="docs-guide-head"><h2>Suggestions</h2></header>
+              <p>Members post with <code class="cmd">,suggest &lt;idea&gt;</code>. <code class="cmd">,suggestions channel</code> sets where they go (empty turns off). Staff can approve, deny, consider, or mark one implemented, and <code class="cmd">,suggestions list</code> or <code class="cmd">,suggestions view</code> to browse them. <code class="cmd">,suggestions anonymous</code> and <code class="cmd">,suggestions threads</code> are optional.</p>
+            </article>
+
+            <article class="docs-guide" id="invites" data-search="invites inviter leaderboard bonus fake tracking">
+              <header class="docs-guide-head"><h2>Invite tracking</h2></header>
+              <p><code class="cmd">,invites</code> shows how many people someone invited. <code class="cmd">,invites leaderboard</code>, <code class="cmd">,invites invited</code>, and <code class="cmd">,invites inviter</code> fill in the details. <code class="cmd">,invites log</code> posts who invited each new member. Admins can add, remove, or reset counts and set <code class="cmd">,invites fakedays</code>. <code class="cmd">,invites status</code> says whether tracking works here.</p>
+            </article>
+
+            <article class="docs-guide" id="tags" data-search="tags tag custom command cc">
+              <header class="docs-guide-head"><h2>Tags</h2></header>
+              <p>Saved replies. <code class="cmd">,tag add &lt;name&gt; &lt;content&gt;</code> (text or embed JSON). <code class="cmd">,tag command &lt;name&gt; on</code> lets <code class="cmd">,name</code> run that tag directly. Owners or Manage Messages can edit, rename, or remove tags; <code class="cmd">,tag claim</code> takes over a tag whose owner left.</p>
+            </article>
+
+            <article class="docs-guide" id="birthdays" data-search="birthday bday timezone role announcement">
+              <header class="docs-guide-head"><h2>Birthdays</h2></header>
+              <p><code class="cmd">,birthday set &lt;date&gt;</code> saves your birthday (it is used in every server). <code class="cmd">,birthday channel</code>, <code class="cmd">,birthday message</code>, <code class="cmd">,birthday role</code>, and <code class="cmd">,birthday timezone</code> set announcements. <code class="cmd">,birthday list</code> shows upcoming ones.</p>
+            </article>
+
+            <article class="docs-guide" id="bump" data-search="bump bumpreminder disboard">
+              <header class="docs-guide-head"><h2>Bump reminders</h2></header>
+              <p><code class="cmd">,bumpreminder on</code> reminds the server to use Disboard’s <code class="cmd">/bump</code> every 2 hours. You can set the channel, role, message, and a thanks reply, and see a leaderboard.</p>
+            </article>
+
+            <article class="docs-guide" id="confessions" data-search="confess confessions anonymous slash /confess log trace">
+              <header class="docs-guide-head"><h2>Confessions</h2></header>
+              <p><code class="cmd">,confess &lt;text&gt;</code> posts an anonymous confession and deletes your message. <code class="cmd">/confess</code> is fully private. <code class="cmd">,confessions channel</code> turns the feature on. Staff can set a log channel, <code class="cmd">,confessions trace</code> a post (that’s logged), ban or unban authors, and delete a confession.</p>
+            </article>
+
+            <article class="docs-guide" id="counters" data-search="counter counters statchannel voice stats">
+              <header class="docs-guide-head"><h2>Counters</h2></header>
+              <p>Voice channels that show live server stats. <code class="cmd">,counter add &lt;type&gt;</code> creates one; <code class="cmd">,counter types</code> lists what they can show. <code class="cmd">,counter refresh</code> updates them (once per 5 minutes).</p>
+            </article>
+
+            <article class="docs-guide" id="counting" data-search="counting count game leaderboard">
+              <header class="docs-guide-head"><h2>Counting</h2></header>
+              <p>A counting game: go up one at a time, no doubles. <code class="cmd">,counting channel</code> sets where it runs. <code class="cmd">,counting stats</code>, <code class="cmd">,counting leaderboard</code>, <code class="cmd">,counting setnumber</code>, and <code class="cmd">,counting reset</code> manage the game.</p>
+            </article>
+
+            <article class="docs-guide" id="polls" data-search="poll polls buttons yes no results">
+              <header class="docs-guide-head"><h2>Polls</h2></header>
+              <p><code class="cmd">,poll [duration] &lt;question&gt; | &lt;option&gt; | &lt;option&gt;...</code> makes a button poll (Yes/No if you give no options). <code class="cmd">,poll end</code>, <code class="cmd">,poll list</code>, and <code class="cmd">,poll results</code> close, list, or show results.</p>
+            </article>
+
+            <article class="docs-guide" id="temproles" data-search="temprole temporary role duration">
+              <header class="docs-guide-head"><h2>Temp roles</h2></header>
+              <p><code class="cmd">,temprole add &lt;member&gt; &lt;role&gt; &lt;duration&gt;</code> gives a role that removes itself later. You can extend, list, or take one off early (Manage Roles).</p>
+            </article>
+
+            <article class="docs-guide" id="reactions" data-search="reactiontrigger auto-react trigger word">
+              <header class="docs-guide-head"><h2>Reaction triggers</h2></header>
+              <p><code class="cmd">,reactiontrigger add &lt;emoji&gt; &lt;trigger&gt;</code> auto-reacts when a message contains a word or phrase (Manage Messages). List, remove, or clear them with the other subcommands.</p>
+            </article>
+
+            <article class="docs-guide" id="topgg" data-search="topgg vote voterewards coins streak listing">
+              <header class="docs-guide-head"><h2>Top.gg</h2></header>
+              <p><code class="cmd">,vote</code> is how members vote for Gatorline on top.gg and check a streak. <code class="cmd">,voterewards</code> can thank voters with coins or a temporary role; that needs the top.gg listing, and rewards stay off until you turn them on. This page does not invent a vote link.</p>
+            </article>
+
+
+            <article class="docs-guide" id="boosts" data-search="boost boosts booster boosterrole vanity thank-you perk custom role">
+              <header class="docs-guide-head">
+                <h2>Boosts</h2>
+              </header>
+              <p>Manage Server is required for thank-yous, perk roles, and vanity rewards. Boosters manage their own custom role.</p>
+              <ul>
+                <li><code class="cmd">,boost channel</code>, <code class="cmd">,boost message</code>, and <code class="cmd">,boost test</code> set and preview boost thank-yous. <code class="cmd">,boost off</code> stops them. <code class="cmd">,boost role add | remove | list</code> are roles boosters get while boosting. <code class="cmd">,boosters</code> lists everyone boosting and since when.</li>
+                <li><code class="cmd">,boosterrole create</code> (optionally with a hex color), <code class="cmd">color</code>, <code class="cmd">rename</code>, <code class="cmd">icon</code> (boost level 2), <code class="cmd">share</code> (up to 3 friends; run again to take back), and <code class="cmd">delete</code> are the booster perk. <code class="cmd">,boosterrole base [role]</code> (Manage Server) puts new booster roles under that role. <code class="cmd">,boosterrole list</code> lists every custom booster role.</li>
+                <li><code class="cmd">,vanity set</code> chooses what to look for in statuses (default: the server’s vanity code). <code class="cmd">,vanity role</code>, <code class="cmd">channel</code>, and <code class="cmd">message</code> set the reward. <code class="cmd">,vanity check</code> re-scans now, <code class="cmd">,vanity list</code> shows who is repping, and <code class="cmd">,vanity off</code> turns it off.</li>
+              </ul>
+            </article>
+
+            <article class="docs-guide" id="automation" data-search="automation autorole autothread joindm mediaonly pingonjoin join role thread">
+              <header class="docs-guide-head">
+                <h2>Automation</h2>
+              </header>
+              <p>These need Manage Roles for autoroles, and the usual channel permissions for the rest, as listed on each command.</p>
+              <ul>
+                <li><code class="cmd">,autorole add &lt;role&gt; [humans | bots]</code> gives a role to new members automatically. <code class="cmd">,autorole delay</code> waits 0–600 seconds. <code class="cmd">list</code> and <code class="cmd">remove</code> manage the list.</li>
+                <li><code class="cmd">,autothread add &lt;channel&gt;</code> opens a thread on every new message. Name format tokens are <code class="cmd">{user}</code> <code class="cmd">{name}</code> <code class="cmd">{content}</code> <code class="cmd">{date}</code>. <code class="cmd">,autothread archive</code> sets when quiet threads archive (1h, 1d, 3d, or 1w).</li>
+                <li><code class="cmd">,joindm message</code> DMs new members (text or embed JSON). <code class="cmd">,joindm test</code> sends you a preview. <code class="cmd">,joindm off</code> turns it off.</li>
+                <li><code class="cmd">,mediaonly add &lt;channel&gt;</code> only allows images, videos, GIFs and stickers. <code class="cmd">,pingonjoin add &lt;channel&gt;</code> quick-pings new members so they see the channel (the ping is deleted after 2 seconds).</li>
+              </ul>
+            </article>
+
+            <article class="docs-guide" id="channels" data-search="channels channel create delete rename nsfw clone sync move pin unpin thread lock archive">
+              <header class="docs-guide-head">
+                <h2>Channels</h2>
+              </header>
+              <ul>
+                <li><code class="cmd">,channel [channel]</code> shows channel info. Subcommands: <code class="cmd">create</code> (text, voice, stage, forum, category, or announcement), <code class="cmd">delete</code> (asks to confirm), <code class="cmd">rename</code>, <code class="cmd">nsfw</code>, <code class="cmd">clone</code> (copy with permissions), <code class="cmd">sync</code> (permissions with the category), <code class="cmd">move</code> into a category, and <code class="cmd">position</code>.</li>
+                <li>Permission overwrites (Manage Channels / Manage Roles): <code class="cmd">,channel allow</code> and <code class="cmd">,channel deny</code> set a role or member’s permissions here, <code class="cmd">,channel neutral</code> resets them to inherit, and <code class="cmd">,channel clearperms</code> removes an overwrite completely. <code class="cmd">,category</code> lists or manages categories (<code class="cmd">create</code>, <code class="cmd">delete</code>, <code class="cmd">rename</code>, <code class="cmd">position</code>, <code class="cmd">sync</code>).</li>
+                <li><code class="cmd">,pin</code> and <code class="cmd">,unpin</code> pin or unpin a message (reply or link). You need Manage Messages.</li>
+                <li><code class="cmd">,thread</code> manages threads: <code class="cmd">create</code>, <code class="cmd">delete</code>, <code class="cmd">lock</code>, <code class="cmd">unlock</code>, <code class="cmd">archive</code>, <code class="cmd">rename</code>, <code class="cmd">slowmode</code>, <code class="cmd">add</code>, <code class="cmd">remove</code>, and <code class="cmd">list</code> (active threads you can see).</li>
+              </ul>
+            </article>
+
+            <article class="docs-guide" id="webhooks" data-search="webhooks webhook create list delete say edit rename avatar info autopublish announcement">
+              <header class="docs-guide-head">
+                <h2>Webhooks</h2>
+              </header>
+              <ul>
+                <li><code class="cmd">,webhook create</code>, <code class="cmd">list</code>, <code class="cmd">delete</code>, <code class="cmd">rename</code>, <code class="cmd">avatar</code>, and <code class="cmd">info</code> manage this server’s webhooks. <code class="cmd">,webhook info</code> never shows the webhook URL.</li>
+                <li><code class="cmd">,webhook say</code> sends a message or embed JSON through a webhook. <code class="cmd">,webhook edit</code> edits a message a webhook sent.</li>
+                <li><code class="cmd">,autopublish add &lt;channel&gt;</code> auto-publishes posts in an announcement channel. <code class="cmd">list</code> and <code class="cmd">remove</code> manage that list.</li>
+              </ul>
+            </article>
+
+
+            <article class="docs-guide" id="games" data-search="games 2048 connect4 flags hangman memory minesweeper trivia wordle tictactoe typerace riddle scramble">
+              <header class="docs-guide-head">
+                <h2>Games</h2>
+              </header>
+              <p>No special permission, except <code class="cmd">,games reset</code>, which needs Manage Server and asks to confirm. <code class="cmd">,games</code> lists every game. <code class="cmd">,games stats</code> and <code class="cmd">,games leaderboard</code> show wins.</p>
+              <ul>
+                <li>Versus a member (or Gatorline, for tic tac toe): <code class="cmd">,tictactoe</code>, <code class="cmd">,connect4</code>, and <code class="cmd">,rpsduel</code> (picks stay secret). Against Gatorline: <code class="cmd">,highcard</code> and <code class="cmd">,rpsls</code> (rock paper scissors lizard Spock).</li>
+                <li>Solo or first-to-win in the channel: <code class="cmd">,2048</code>, <code class="cmd">,hangman</code>, <code class="cmd">,memory</code>, <code class="cmd">,minesweeper</code>, <code class="cmd">,guessnumber</code>, <code class="cmd">,quickmath</code>, <code class="cmd">,reaction</code>, <code class="cmd">,riddle</code>, <code class="cmd">,scramble</code>, <code class="cmd">,trivia</code>, <code class="cmd">,typerace</code> (no copy-paste), <code class="cmd">,flags</code>, <code class="cmd">,capital</code> (name the capital city first), <code class="cmd">,emojiquiz</code> (guess the movie, show or game from emojis), and <code class="cmd">,wordle</code> (6 tries, a 5-letter word).</li>
+              </ul>
+              <p>Full syntax is on the <a href="commands.html#games">commands page</a>.</p>
+            </article>
+
+            <article class="docs-guide" id="applications" data-search="application applications apply form staff partners questions accept deny pending">
+              <header class="docs-guide-head">
+                <h2>Applications</h2>
+              </header>
+              <p>Application forms members fill in (staff apps, partners, and the like). Managing forms needs Manage Server. Members use <code class="cmd">,apply</code> or an Apply button.</p>
+              <ul>
+                <li><code class="cmd">,application create</code> makes a form. <code class="cmd">,application question add</code> adds a question (up to 5). <code class="cmd">,application question list</code> and <code class="cmd">remove</code> manage questions.</li>
+                <li><code class="cmd">,application channel</code> is where new applications go for review. <code class="cmd">,application role</code> sets a role accepted applicants get. <code class="cmd">,application post</code> posts an Apply button. <code class="cmd">,application open</code> and <code class="cmd">,application close</code> start or stop taking applications.</li>
+                <li><code class="cmd">,application pending</code> lists applications waiting for review. <code class="cmd">,application view</code> reads one application’s answers. <code class="cmd">,application accept</code> gives the role and DMs them; <code class="cmd">,application deny</code> DMs them the reason. <code class="cmd">,application delete</code> deletes a form (asks to confirm). <code class="cmd">,application list</code> shows every form and its settings.</li>
+              </ul>
+            </article>
+
+            <article class="docs-guide" id="social" data-search="social marry marriage divorce partner reputation rep leaderboard">
+              <header class="docs-guide-head">
+                <h2>Social</h2>
+              </header>
+              <ul>
+                <li><code class="cmd">,marry</code> proposes to someone (they accept with a button). <code class="cmd">,partner</code> shows who someone is married to. <code class="cmd">,divorce</code> ends a marriage (asks to confirm).</li>
+                <li><code class="cmd">,reputation</code> gives someone a reputation point (every 12 hours), or shows yours. <code class="cmd">,reputation leaderboard</code> shows who has the most rep here.</li>
+              </ul>
+            </article>
+
+
+            <article class="docs-guide" id="messaging" data-search="messaging say edit unsay reply react unreact source msginfo pins echo botedit">
+              <header class="docs-guide-head">
+                <h2>Messaging</h2>
+              </header>
+              <p>Post and edit plain text as Gatorline itself (no embed, no webhook). You need Manage Messages for <code class="cmd">,say</code>, <code class="cmd">,edit</code>, and the other send/edit commands.</p>
+              <ul>
+                <li><code class="cmd">,say [channel] &lt;text&gt;</code> posts the text as Gatorline, then deletes your command. Alias: <code class="cmd">,echo</code>. <code class="cmd">@everyone</code> and <code class="cmd">@here</code> (and role pings) only go through if you have Mention Everyone in that channel.</li>
+                <li><code class="cmd">,edit &lt;message link or id&gt; &lt;new text&gt;</code> edits one of Gatorline’s own plain-text messages. It only works on Gatorline’s own messages. Alias: <code class="cmd">,editsay</code>.</li>
+                <li><code class="cmd">,reply</code> replies to any message as Gatorline. <code class="cmd">,unsay</code> deletes one of Gatorline’s messages. <code class="cmd">,react</code> and <code class="cmd">,unreact</code> add or remove Gatorline’s reactions. <code class="cmd">,source</code>, <code class="cmd">,msginfo</code>, and <code class="cmd">,pins</code> inspect messages and don’t need Manage Messages.</li>
+              </ul>
+            </article>
+
+            <article class="docs-guide" id="text" data-search="text tools acronym binary morse rot13 zalgo owo upper lower leet slugify wordcount">
+              <header class="docs-guide-head">
+                <h2>Text</h2>
+              </header>
+              <p>No special permission. 36 text tools: case and style (<code class="cmd">,upper</code>, <code class="cmd">,lower</code>, <code class="cmd">,smallcaps</code>, <code class="cmd">,cursive</code>, and others), encode and decode (<code class="cmd">,binary</code>, <code class="cmd">,morse</code>, <code class="cmd">,rot13</code>, <code class="cmd">,caesar</code>, hex and URL), and helpers like <code class="cmd">,wordcount</code>, <code class="cmd">,anagram</code>, <code class="cmd">,slugify</code>, and <code class="cmd">,zalgo</code>. Full syntax is on the <a href="commands.html#text">commands page</a>.</p>
+            </article>
+
+            <article class="docs-guide" id="tools" data-search="tools utility calculator units uuid snowflake password regex roman calendar tip average prime">
+              <header class="docs-guide-head">
+                <h2>Tools</h2>
+              </header>
+              <p>No special permission. 28 utility tools, including <code class="cmd">,units</code>, <code class="cmd">,base</code>, <code class="cmd">,roman</code>, <code class="cmd">,percent</code>, <code class="cmd">,average</code>, <code class="cmd">,prime</code>, <code class="cmd">,calendar</code>, <code class="cmd">,datediff</code>, <code class="cmd">,snowflake</code> (when a Discord ID was created), <code class="cmd">,jsonformat</code>, <code class="cmd">,regextest</code>, <code class="cmd">,uuid</code>, and <code class="cmd">,tip</code>. <code class="cmd">,password</code> DMs you a strong random password (it is never posted in chat). Full syntax is on the <a href="commands.html#tools">commands page</a>.</p>
+            </article>
+
+
+            <article class="docs-guide" id="info" data-search="info help ping perms whohas adminroles channelperms auditlog accountage badges staff timezone">
+              <header class="docs-guide-head">
+              <div class="docs-module-art">
+                <picture>
+                  <source srcset="assets/modules/info.webp" type="image/webp">
+                  <img src="assets/modules/info.jpg" alt="" width="1200" height="675" loading="lazy" decoding="async">
+                </picture>
+              </div>
+                <h2>Info</h2>
+              </header>
+              <p>Permission and member lookups (no special permission for most of these): <code class="cmd">,perms</code>, <code class="cmd">,whohas</code> (which roles and members have a permission), <code class="cmd">,adminroles</code>, and <code class="cmd">,channelperms</code>. Also <code class="cmd">,help</code>, <code class="cmd">,ping</code>, <code class="cmd">,auditlog</code>, <code class="cmd">,accountage</code>, <code class="cmd">,badges</code>, <code class="cmd">,staff</code>, and <code class="cmd">,timezone</code>. Full syntax is on the <a href="commands.html#info">commands page</a>.</p>
+            </article>
+
+            <article class="docs-guide" id="utility" data-search="utility userinfo serverinfo avatar banner roleinfo snipe editsnipe clearsnipe afk remind ping help slash info">
+              <header class="docs-guide-head">
+              <div class="docs-module-art">
+                <picture>
+                  <source srcset="assets/modules/utility.webp" type="image/webp">
+                  <img src="assets/modules/utility.jpg" alt="" width="1200" height="675" loading="lazy" decoding="async">
+                </picture>
+              </div>
+                <h2>Utility</h2>
+              </header>
+              <ul>
+                <li><code class="cmd">,userinfo</code>, <code class="cmd">,serverinfo</code>, <code class="cmd">,avatar</code>, <code class="cmd">,banner</code>, and <code class="cmd">,roleinfo</code> look up a member, the server, an avatar, a banner, or a role. Nickname commands now live under <a href="#roles">Roles</a>. <code class="cmd">,names</code> shows someone’s past usernames, display names and nicknames. <code class="cmd">,bookmark</code> DMs you a copy of a message (reply or link).</li>
+                <li><code class="cmd">,snipe</code> / <code class="cmd">,editsnipe</code> show recently deleted or pre-edit messages. <code class="cmd">,reactionsnipe</code> shows the last removed reaction. <code class="cmd">,clearsnipe</code> (Manage Messages) clears snipes in the channel.</li>
+                <li><code class="cmd">,afk [reason]</code> sets a status that replies when you’re pinged. <code class="cmd">,afk list</code> shows who’s AFK; <code class="cmd">,afk ignore</code> (Manage Server) toggles a channel where AFK is ignored.</li>
+                <li><code class="cmd">,remind &lt;duration&gt; &lt;text&gt;</code>, <code class="cmd">,remind list</code>, <code class="cmd">,remind edit</code>, <code class="cmd">,remind delete</code>, <code class="cmd">,remind clear</code>, and <code class="cmd">,remind every</code> (a reminder that repeats, 10m to 30d).</li>
+                <li><code class="cmd">,todo</code> is your to-do list: <code class="cmd">add</code>, <code class="cmd">done</code>, <code class="cmd">undo</code>, <code class="cmd">edit</code>, <code class="cmd">remove</code>, and <code class="cmd">clear</code>.</li>
+                <li><code class="cmd">,pomodoro [work] [break]</code> is a focus timer that pings you when work time and the break end. <code class="cmd">,pomodoro stop</code> cancels it.</li>
+                <li><code class="cmd">,timestamp [when]</code> makes Discord timestamps that show in everyone’s own timezone. <code class="cmd">,countdown &lt;when&gt; [title]</code> (Manage Messages) posts a live countdown that announces when it ends.</li>
+                <li><code class="cmd">,highlight add &lt;word&gt;</code> DMs you when someone says a word (your message is deleted so it stays private). <code class="cmd">list</code>, <code class="cmd">remove</code>, <code class="cmd">clear</code>, and <code class="cmd">ignore</code> manage highlights.</li>
+                <li><code class="cmd">,ping</code> and <code class="cmd">,help</code> (including <code class="cmd">/help</code>) are listed under Info on the <a href="commands.html#info">commands page</a>.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="brand" href="index.html">
+              <span class="brand-mark" role="img" aria-label="Gatorline logo"><img class="logo-static" src="assets/logo.png" alt="" width="40" height="40"></span>
+              <span class="brand-name">Gatorline<i class="wm-dot">.</i></span>
+            </a>
+            <p>An all-in-one Discord bot for moderation, welcomes, button roles, logging, and voice.</p>
+          </div>
+          <div class="footer-col">
+            <h3>Product</h3>
+            <a href="commands.html">Commands</a>
+            <a href="status.html">Status</a>
+            <a href="embed.html">Embed builder</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="demo.html">Demo</a>
+            <a href="setup.html">Setup</a>
+          </div>
+          <div class="footer-col">
+            <h3>Resources</h3>
+            <a href="docs.html">Docs</a>
+            <a href="changelog.html">Changelog</a>
+            <a href="press.html">Press</a>
+            <a href="https://discord.gg/j6WTTyKDeM" target="_blank" rel="noopener">Support</a>
+            <a href="invite/">Invite</a>
+            <a href="https://gatorlinehq.com" target="_blank" rel="noopener">gatorlinehq.com</a>
+          </div>
+        </div>
+        <div class="footer-legal">
+          <p>Gatorline is not affiliated with Discord. Gatorline is an unofficial GTA VI fan project, not affiliated with Rockstar Games or Take-Two.</p>
+          <p class="footer-links"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="press.html">Press</a></p>
+          <p>© 2026 Gatorline</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+  <script src="script.js"></script>
+  <script src="docs.js"></script>
+
+</body>
+</html>

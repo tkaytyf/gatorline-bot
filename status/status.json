@@ -1,0 +1,21 @@
+{
+ "updated": "2026-12-11T14:50:30Z",
+ "online": true,
+ "servers": 2,
+ "members": 36,
+ "latency_ms": 21,
+ "started": "2026-12-11T01:47:27Z",
+ "shards": [
+  {
+   "id": 0,
+   "online": true,
+   "latency_ms": 21,
+   "servers": 2,
+   "members": 36
+  }
+ ],
+ "guild_hashes": [
+  "4efdf1fbbc58f980c3a143258fcb990d33936a58d85ac571b99a99ad57598ed7",
+  "a756ae7d763f4311caaa11470cae2fffbfdaf84011b42eea0f73f8df248be85c"
+ ]
+}
